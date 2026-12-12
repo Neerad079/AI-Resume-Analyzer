@@ -26,7 +26,7 @@ public class AiService {
     public AiService(
             @Value("${ai.provider:nvidia}") String provider,
             @Value("${ai.api-key:}") String apiKey,
-            @Value("${ai.model:nvidia/nemotron-3-super-120b-a12b}") String model,
+            @Value("${ai.model:nvidia/nemotron-3.5-super-vl-120b-a12b}") String model,
             @Value("${ai.base-url:https://integrate.api.nvidia.com/v1}") String baseUrl
     ) {
         this.provider = provider;
