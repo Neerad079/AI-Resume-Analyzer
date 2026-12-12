@@ -10,12 +10,19 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 @Service
 @Slf4j
 public class AiService {
+
+    private static final ZoneId ZONE = ZoneId.of("Asia/Kolkata");
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH);
 
     private final WebClient webClient;
     private final String apiKey;
@@ -41,6 +48,20 @@ public class AiService {
     }
 
     /**
+     * Adds facts the model can't know from its training data: today's date, and that
+     * newer software versions exist. Without this it reports real dates and versions as fake.
+     */
+    static String withCurrentContext(String systemPrompt, LocalDate today) {
+        return systemPrompt + """
+
+                CURRENT CONTEXT:
+                - Today's date is %s. Only dates after this are in the future. An end date marked "Expected" is normal for ongoing education.
+                - Your training data ends before today, so newer software versions, tools and companies exist that you have not seen.
+                - Never call a version, tool or company fake, nonexistent or fabricated because you don't recognise it, and never lower a score for it. If it matters, ask the candidate to verify it, as a minor improvement.
+                """.formatted(today.format(DATE_FORMAT));
+    }
+
+    /**
      * Call AI completion using OpenAI-compatible format.
      * Throws RuntimeException on any failure — no mock fallback.
      */
@@ -56,7 +77,7 @@ public class AiService {
                 "temperature", 0.2,
                 "max_tokens", 8192,
                 "messages", List.of(
-                        Map.of("role", "system", "content", systemPrompt),
+                        Map.of("role", "system", "content", withCurrentContext(systemPrompt, LocalDate.now(ZONE))),
                         Map.of("role", "user", "content", userMessage)
                 )
         );
