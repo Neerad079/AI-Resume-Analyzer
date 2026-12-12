@@ -1,0 +1,39 @@
+# Render Blueprint for the backend. The database is Neon, so none is declared here.
+# Setup steps: DEPLOY.md
+services:
+  - type: web
+    name: hireiq-backend
+    runtime: docker
+    plan: free
+    region: singapore # same region as the Neon project (aws-ap-southeast-1)
+    branch: main
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    # Not /actuator/health: that one queries the database, and constant checks would keep Neon awake.
+    healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - backend/**
+        - render.yaml
+    envVars:
+      # sync: false = Render asks for the value when the Blueprint is created
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_PROVIDER
+        value: nvidia
+      - key: AI_MODEL
+        value: nvidia/nemotron-3-super-120b-a12b
+      - key: AI_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      - key: AI_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

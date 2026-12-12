@@ -3,6 +3,7 @@ package com.hireiq.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.Length;
 
 import java.time.LocalDateTime;
 
@@ -42,7 +43,7 @@ public class SavedToolResult {
 
     private Integer score;
 
-    @Column(columnDefinition = "LONGTEXT", nullable = false)
+    @Column(length = Length.LONG32, nullable = false) // longtext on MySQL, text on Postgres
     private String resultData;
 
     @Column(updatable = false)

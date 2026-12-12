@@ -16,6 +16,11 @@ import java.nio.charset.StandardCharsets;
 public class FileParsingService {
 
     public String extractText(MultipartFile file) throws IOException {
+        // Some PDFs yield NUL characters, which Postgres refuses to store in text columns.
+        return readText(file).replace("\u0000", "");
+    }
+
+    private String readText(MultipartFile file) throws IOException {
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("Uploaded file is empty");
         }

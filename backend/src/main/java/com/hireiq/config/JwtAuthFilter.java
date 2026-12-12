@@ -43,7 +43,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             final String userEmail = jwtService.extractUsername(jwt);
 
             if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                var userOptional = userRepository.findByEmail(userEmail);
+                var userOptional = userRepository.findByEmailIgnoreCase(userEmail);
                 if (userOptional.isPresent()) {
                     UserDetails userDetails = userOptional.get();
                     if (jwtService.isTokenValid(jwt, userDetails)) {

@@ -1,5 +1,6 @@
 package com.hireiq;
 
+import com.hireiq.config.DatabaseUrl;
 import io.github.cdimascio.dotenv.Dotenv;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,11 +16,11 @@ public class HireIqApplication {
 
     public static void main(String[] args) {
         loadDotEnv();
-        normalizeRailwayDatabaseUrl();
+        configureDatabaseFromUrl();
         SpringApplication.run(HireIqApplication.class, args);
     }
 
-    private static void normalizeRailwayDatabaseUrl() {
+    private static void configureDatabaseFromUrl() {
         String springDatasourceUrl = System.getenv("SPRING_DATASOURCE_URL");
         if (springDatasourceUrl == null || springDatasourceUrl.isBlank()) {
             springDatasourceUrl = System.getProperty("SPRING_DATASOURCE_URL");
@@ -33,33 +34,28 @@ public class HireIqApplication {
             rawUrl = System.getenv("DATABASE_URL");
         }
 
-        if (rawUrl != null && rawUrl.startsWith("mysql://")) {
-            try {
-                java.net.URI uri = java.net.URI.create(rawUrl);
-                String host = uri.getHost();
-                int port = uri.getPort() > 0 ? uri.getPort() : 3306;
-                String path = uri.getPath();
-                if (path == null || path.isBlank() || path.equals("/")) {
-                    path = "/hireiq";
-                }
-
-                String jdbcUrl = "jdbc:mysql://" + host + ":" + port + path + "?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-                System.setProperty("spring.datasource.url", jdbcUrl);
-                log.info("Converted raw MySQL URL to JDBC URL for host: {}:{}", host, port);
-
-                String userInfo = uri.getUserInfo();
-                if (userInfo != null && userInfo.contains(":")) {
-                    String[] parts = userInfo.split(":", 2);
-                    if (System.getProperty("spring.datasource.username") == null && System.getenv("MYSQL_USER") == null && System.getenv("MYSQLUSER") == null) {
-                        System.setProperty("spring.datasource.username", parts[0]);
-                    }
-                    if (System.getProperty("spring.datasource.password") == null && System.getenv("MYSQL_PASSWORD") == null && System.getenv("MYSQLPASSWORD") == null) {
-                        System.setProperty("spring.datasource.password", parts[1]);
-                    }
-                }
-            } catch (Exception e) {
-                log.warn("Could not normalize raw database URL: {}", e.getMessage());
+        if (!DatabaseUrl.isSupported(rawUrl)) {
+            if (rawUrl != null && !rawUrl.isBlank()) {
+                log.error("DATABASE_URL is ignored: it must start with postgresql:// or mysql://");
             }
+            return;
+        }
+
+        try {
+            DatabaseUrl database = DatabaseUrl.parse(rawUrl);
+            System.setProperty("spring.datasource.url", database.jdbcUrl());
+            setIfPresent("spring.datasource.username", database.username());
+            setIfPresent("spring.datasource.password", database.password());
+            log.info("Using the database from the provider's connection URL");
+        } catch (IllegalArgumentException e) {
+            // The exception message can quote the URL, password included, so it is not logged.
+            log.error("DATABASE_URL could not be parsed as a database connection URL");
+        }
+    }
+
+    private static void setIfPresent(String property, String value) {
+        if (value != null && System.getProperty(property) == null) {
+            System.setProperty(property, value);
         }
     }
 

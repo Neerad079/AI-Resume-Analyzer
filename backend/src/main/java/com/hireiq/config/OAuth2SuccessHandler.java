@@ -54,7 +54,7 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
         final String userEmail = email;
         final String userName = name;
 
-        User user = userRepository.findByEmail(userEmail).orElseGet(() -> {
+        User user = userRepository.findByEmailIgnoreCase(userEmail).orElseGet(() -> {
             User newUser = User.builder()
                     .email(userEmail)
                     .fullName(userName)

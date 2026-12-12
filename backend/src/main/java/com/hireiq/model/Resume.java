@@ -2,6 +2,7 @@ package com.hireiq.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.Length;
 
 import java.time.LocalDateTime;
 
@@ -24,7 +25,7 @@ public class Resume {
     @Column(nullable = false, length = 150)
     private String title;
 
-    @Column(columnDefinition = "LONGTEXT", nullable = false)
+    @Column(length = Length.LONG32, nullable = false) // longtext on MySQL, text on Postgres
     private String resumeText;
 
     private boolean isDefault;
