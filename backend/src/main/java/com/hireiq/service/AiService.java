@@ -57,7 +57,7 @@ public class AiService {
                 CURRENT CONTEXT:
                 - Today's date is %s. Only dates after this are in the future. An end date marked "Expected" is normal for ongoing education.
                 - Your training data ends before today, so newer software versions, tools and companies exist that you have not seen.
-                - Never call a version, tool or company fake, nonexistent or fabricated because you don't recognise it, and never lower a score for it. If it matters, ask the candidate to verify it, as a minor improvement.
+                - Treat every version number, tool and company you don't recognise as real and correct. Do not call it fake, a typo or unverified, do not ask the candidate to check it, and do not lower a score for it. Example: Spring Boot 4 was released in November 2025 and is a valid version.
                 """.formatted(today.format(DATE_FORMAT));
     }
 

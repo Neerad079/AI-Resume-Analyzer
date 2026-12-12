@@ -19,9 +19,9 @@ class AiServiceTest {
     }
 
     @Test
-    void withCurrentContext_tellsModelNotToCallUnknownVersionsFake() {
+    void withCurrentContext_tellsModelToAcceptUnknownVersions() {
         String result = AiService.withCurrentContext("prompt", LocalDate.of(2026, 12, 12));
 
-        assertTrue(result.contains("Never call a version, tool or company fake"));
+        assertTrue(result.contains("Treat every version number, tool and company you don't recognise as real"));
     }
 }
