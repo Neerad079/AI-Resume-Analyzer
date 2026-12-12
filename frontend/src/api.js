@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const rawApiBase = import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
-export const API_BASE = rawApiBase.replace(/\/+$/, '');
+// Accepts the backend URL with or without the trailing /api
+export const API_BASE = `${rawApiBase.trim().replace(/\/+$/, '').replace(/\/api$/, '')}/api`;
 
 export const getBackendBaseUrl = () => {
   return API_BASE.replace(/\/api\/?$/, '');
