@@ -7,17 +7,15 @@ spring:
 
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:mysql://${MYSQLHOST:${MYSQL_HOST:localhost}}:${MYSQLPORT:${MYSQL_PORT:3308}}/${MYSQLDATABASE:${MYSQL_DATABASE:${MYSQL_DB:hireiq}}}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
-    username: ${MYSQLUSER:${MYSQL_USER:root}}
-    password: ${MYSQLPASSWORD:${MYSQL_PASSWORD:root}}
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    # Works with MySQL (default) or PostgreSQL such as Neon. The driver is picked from the JDBC URL.
+    username: ${SPRING_DATASOURCE_USERNAME:${MYSQLUSER:${MYSQL_USER:root}}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${MYSQLPASSWORD:${MYSQL_PASSWORD:root}}}
 
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: false
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect
+    # Hibernate detects the dialect (MySQL or PostgreSQL) from the database connection.
 
   servlet:
     multipart:

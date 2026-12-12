@@ -2,6 +2,8 @@ package com.hireiq.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -42,7 +44,8 @@ public class SavedToolResult {
 
     private Integer score;
 
-    @Column(columnDefinition = "LONGTEXT", nullable = false)
+    @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.LONG32VARCHAR) // LONGTEXT on MySQL, TEXT on PostgreSQL
     private String resultData;
 
     @Column(updatable = false)

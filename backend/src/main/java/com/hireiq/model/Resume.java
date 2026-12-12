@@ -1,6 +1,8 @@
 package com.hireiq.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -24,7 +26,8 @@ public class Resume {
     @Column(nullable = false, length = 150)
     private String title;
 
-    @Column(columnDefinition = "LONGTEXT", nullable = false)
+    @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.LONG32VARCHAR) // LONGTEXT on MySQL, TEXT on PostgreSQL
     private String resumeText;
 
     private boolean isDefault;
