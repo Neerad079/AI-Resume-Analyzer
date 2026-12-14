@@ -9,6 +9,9 @@ import HistoryPage from './HistoryPage';
 import NotFoundPage from './NotFoundPage';
 import ResumesPage from './ResumesPage';
 
+// Fetch the pen's handwriting now, so it's here before the first mark is
+document.fonts?.load('40px Reenie').catch(() => {});
+
 // Everything behind the sign-in: one frame, and one set of shared state behind it. It's loaded in one go, so tabs open at once.
 export default function SignedIn() {
   return (
