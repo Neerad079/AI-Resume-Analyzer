@@ -13,6 +13,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -28,17 +29,20 @@ public class AiService {
     private final String apiKey;
     private final String model;
     private final String provider;
+    private final String reasoningEffort;
     private final ObjectMapper objectMapper;
 
     public AiService(
             @Value("${ai.provider:nvidia}") String provider,
             @Value("${ai.api-key:}") String apiKey,
             @Value("${ai.model:nvidia/nemotron-3.5-super-vl-120b-a12b}") String model,
-            @Value("${ai.base-url:https://integrate.api.nvidia.com/v1}") String baseUrl
+            @Value("${ai.base-url:https://integrate.api.nvidia.com/v1}") String baseUrl,
+            @Value("${ai.reasoning-effort:none}") String reasoningEffort
     ) {
         this.provider = provider;
         this.apiKey = apiKey;
         this.model = model;
+        this.reasoningEffort = reasoningEffort;
         this.objectMapper = new ObjectMapper();
 
         this.webClient = WebClient.builder()
@@ -61,6 +65,21 @@ public class AiService {
                 """.formatted(today.format(DATE_FORMAT));
     }
 
+    Map<String, Object> buildRequestBody(String systemPrompt, String userMessage, LocalDate today) {
+        Map<String, Object> requestBody = new LinkedHashMap<>();
+        requestBody.put("model", model);
+        requestBody.put("temperature", 0.2);
+        requestBody.put("max_tokens", 8192);
+        if (reasoningEffort != null && !reasoningEffort.isBlank()) {
+            requestBody.put("reasoning_effort", reasoningEffort.trim());
+        }
+        requestBody.put("messages", List.of(
+                Map.of("role", "system", "content", withCurrentContext(systemPrompt, today)),
+                Map.of("role", "user", "content", userMessage)
+        ));
+        return requestBody;
+    }
+
     /**
      * Call AI completion using OpenAI-compatible format.
      * Throws RuntimeException on any failure — no mock fallback.
@@ -72,15 +91,7 @@ public class AiService {
 
         log.info("Calling AI model: {} via {}", model, provider);
 
-        Map<String, Object> requestBody = Map.of(
-                "model", model,
-                "temperature", 0.2,
-                "max_tokens", 8192,
-                "messages", List.of(
-                        Map.of("role", "system", "content", withCurrentContext(systemPrompt, LocalDate.now(ZONE))),
-                        Map.of("role", "user", "content", userMessage)
-                )
-        );
+        Map<String, Object> requestBody = buildRequestBody(systemPrompt, userMessage, LocalDate.now(ZONE));
 
         try {
             String responseJson = webClient.post()

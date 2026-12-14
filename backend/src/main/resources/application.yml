@@ -52,6 +52,7 @@ ai:
   api-key: ${AI_API_KEY:}
   model: ${AI_MODEL:nvidia/nemotron-3.5-super-vl-120b-a12b}
   base-url: ${AI_BASE_URL:https://integrate.api.nvidia.com/v1}
+  reasoning-effort: ${AI_REASONING_EFFORT:none} # optional: none, low, medium, high (leave blank to omit)
 
 # Google OAuth Properties
 google:
