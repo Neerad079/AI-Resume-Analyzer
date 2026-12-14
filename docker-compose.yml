@@ -19,6 +19,7 @@ services:
 
   backend:
     build: ./backend
+    pull_policy: build # build on every `up`, so it never runs old code
     container_name: hireiq-backend
     ports:
       - "8080:8080"
@@ -38,6 +39,7 @@ services:
 
   frontend:
     build: ./frontend
+    pull_policy: build
     container_name: hireiq-frontend
     ports:
       - "5173:80" # Access the app at http://localhost:5173
