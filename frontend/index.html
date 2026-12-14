@@ -2,16 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HireIQ — AI-powered job application assistant. Analyze resumes against job descriptions, generate personalized outreach, and land more interviews." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <title>HireIQ — AI Job Application Assistant</title>
+    <title>HireIQ: find out why your resume gets passed over</title>
+    <meta name="description" content="HireIQ marks your resume the way hiring software and a recruiter would, then helps you fix it: a score against the job, bullet rewrites, interview questions and outreach." />
+    <meta name="theme-color" content="#d9dddf" />
+
+    <!-- Built under a new name whenever the picture changes, so no browser can hang on to an old one -->
+    <link rel="icon" href="/src/assets/logo/tab.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preload" href="/src/assets/fonts/familjen-400_700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/switzer-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HireIQ" />
+    <meta property="og:title" content="There are 240 resumes in this pile. Yours is the yellow one." />
+    <meta property="og:description" content="HireIQ finds what gets a resume passed over, so you can fix yours before you apply." />
+    <meta property="og:image" content="/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A tall pile of white resumes with one yellow sheet sticking out near the bottom." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "WebApplication", "name": "HireIQ", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>HireIQ needs JavaScript. Turn it on in your browser, then reload this page.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

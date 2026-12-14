@@ -1,0 +1,105 @@
+/* The mark at the top of a result, and what it means */
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 24px clamp(34px, 5vw, 92px); padding: 4px 0 clamp(36px, 4vw, 64px); }
+.verdict__marks { display: flex; flex-wrap: wrap; gap: 20px clamp(26px, 3vw, 54px); }
+.verdict__marks:has(> :nth-child(2)) .mark__pen { font-size: clamp(116px, 11.5vw, 178px); }
+.verdict__say { flex: 1 1 400px; max-width: 46em; }
+.verdict__say h2 { font-size: clamp(34px, 4.1vw, 68px); margin-left: -.03em; }
+.verdict__say p { margin-top: 16px; font-size: 18px; }
+.verdict__say h2 + p { margin-top: 20px; }
+.verdict__say .small { font-size: 17px; color: var(--dim); }
+
+/* Then one section after another, with their names in the margin, the way notes are */
+.part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 16px clamp(28px, 4vw, 76px); padding: clamp(24px, 2.3vw, 36px) 0 clamp(30px, 3vw, 50px); border-top: 1.5px solid var(--ink); }
+.part__side h2 { font-size: clamp(26px, 2.15vw, 36px); line-height: 1.04; }
+.part__side p { margin-top: 10px; color: var(--dim); max-width: 24em; }
+.part__side .pen { margin-top: 8px; font-size: 33px; color: var(--pen); rotate: -2deg; width: fit-content; }
+.part h3 { font-size: 20px; }
+.part__body > * + * { margin-top: 30px; }
+.part__body > h3 + * { margin-top: 12px; }
+
+.lines > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 16px; padding: 14px 0 15px; border-top: 1.5px solid var(--rule); max-width: 46em; }
+.lines > li:first-child { padding-top: 2px; border-top: 0; }
+.lines strong { font-weight: 600; }
+.lines .fix { margin-top: 6px; }
+.fix b { font-weight: 600; }
+.lines > li:has(> .jot) { grid-template-columns: 24px minmax(0, 1fr); }
+.numbered { counter-reset: n; }
+.lines.numbered > li { grid-template-columns: 24px minmax(0, 1fr); counter-increment: n; }
+.numbered > li::before { content: counter(n); font: 600 20px/1.25 var(--head); }
+.jot { width: 24px; height: 22px; margin-top: 2px; overflow: visible; }
+.words { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 18px; font-weight: 500; }
+.words li { display: inline-flex; gap: 7px; align-items: baseline; }
+.words .jot { width: 18px; height: 16px; margin: 0; flex: none; align-self: center; }
+
+/* Your words, then the rewrite */
+.rewrites > li { display: grid; gap: 14px; padding: 26px 0 28px; border-top: 1.5px solid var(--rule); }
+.rewrites > li:first-child { padding-top: 4px; border-top: 0; }
+.rewrites .was { max-width: 48em; }
+.rewrites .now { font: 600 clamp(21px, 1.6vw, 26px)/1.46 var(--head); letter-spacing: -.02em; max-width: 34em; }
+/* A gap in a rewrite, for a number only you know */
+.gap { padding: 0 .3em .06em; margin: 0 .06em; background: linear-gradient(transparent 7%, var(--yours) 7%); color: var(--ink); border-bottom: 2.5px solid var(--ink); white-space: nowrap; }
+.copy { display: inline-flex; flex-wrap: wrap; align-items: baseline; }
+.copy__said { font-size: 16px; color: var(--dim); }
+.copy__said:not(:empty) { margin-left: 14px; }
+
+/* Graded bullets: the grade in the margin, then your line, then the new one */
+.rewrites.bullets > li { grid-template-columns: 70px minmax(0, 1fr); gap: 14px 24px; }
+.bullets .grade { margin-top: -7px; }
+.bullets > li > div > * + * { margin-top: 13px; }
+.bullets > li > div > .now { margin-top: 22px; }
+.ask-pen { font-size: 29px; line-height: .95; max-width: 26em; }
+.more summary { font-weight: 500; }
+.more dl { display: grid; gap: 10px; margin-top: 12px; max-width: 46em; }
+
+/* Buttons that narrow a list down */
+.sift { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.sift button { min-width: 46px; padding: 8px 13px 9px; font-weight: 600; line-height: 1.2; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); transition: translate .3s var(--ease), box-shadow .15s; }
+.sift button[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: none; }
+.sift small { font-size: 15px; font-weight: 400; }
+.sift button:active { translate: 0 2px; }
+@media (hover: hover) { .sift button:hover { translate: 0 -2px; box-shadow: inset 0 0 0 1.5px var(--ink); } }
+
+/* Interview questions, and what to say */
+.questions > li { padding: 26px 0 28px; border-top: 1.5px solid var(--rule); }
+.questions > li:first-child { padding-top: 2px; border-top: 0; }
+.questions h3 { font-size: clamp(22px, 1.75vw, 28px); line-height: 1.18; max-width: 28em; }
+.questions h3 + p { margin-top: 10px; max-width: 46em; }
+.questions .kind { margin-bottom: 6px; font-size: 16px; color: var(--dim); }
+.pairs { display: grid; gap: 14px; margin-top: 18px; max-width: 48em; }
+.more dl div, .pairs div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 20px; }
+.more dt, .pairs dt { font-weight: 600; }
+.more dd, .pairs dd { margin: 0; }
+
+/* Three things to send, each on its own sheet */
+.letters { display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.35fr); gap: 26px; align-items: start; padding: 6px 0 clamp(40px, 4vw, 60px); }
+.letter { padding: 24px 26px 26px; background: var(--paper); box-shadow: 0 0 0 1px rgb(16 19 21 / .1), 0 14px 30px -10px rgb(16 19 21 / .24); }
+.letter--long { grid-column: 2; grid-row: 1 / span 2; }
+.letter__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 14px; }
+.letter__top h2 { font-size: 28px; }
+.letter__top .copy { flex-direction: row-reverse; }
+.letter__top .copy__said:not(:empty) { margin: 0 14px 0 0; }
+.letter__text { white-space: pre-wrap; max-width: 44em; }
+.letter__subject { margin-bottom: 14px; padding: 10px 0 11px; border-block: 1.5px solid var(--rule); font-weight: 600; }
+.letter__subject span { margin-right: 10px; font-weight: 400; color: var(--dim); }
+.letter__foot { margin-top: 16px; font-size: 16px; color: var(--dim); }
+.raw { max-width: 100%; overflow: auto; font: 14px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+
+@media (max-width: 899px) {
+  .part, .letters { grid-template-columns: minmax(0, 1fr); }
+  .part { padding: 22px 0 32px; }
+  .part__side p { max-width: none; }
+  .letters { grid-template-rows: none; gap: 20px; }
+  .letter--long { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 599px) {
+  .verdict { gap: 22px; }
+  .verdict__marks { width: 100%; justify-content: space-around; }
+  .verdict__marks:has(> :nth-child(2)) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .verdict__marks:has(> :nth-child(2)) .mark__pen { font-size: min(116px, 28.5vw); }
+  .verdict__say { flex-basis: 100%; }
+  .rewrites.bullets > li { grid-template-columns: minmax(0, 1fr); }
+  .bullets .grade { margin: 0 0 -4px -4px; }
+  .more dl div, .pairs div { grid-template-columns: minmax(0, 1fr); }
+  .letter { margin-inline: -6px; padding: 20px 18px 22px; }
+}
+@media print { .copy, .sift, .more summary { display: none; } }

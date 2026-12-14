@@ -15,24 +15,28 @@ const api = axios.create({
   },
 });
 
+const bearer = () => {
+  const token = localStorage.getItem('hireiq_token');
+  return token ? `Bearer ${token}` : null;
+};
+
 // Attach JWT token to every request
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('hireiq_token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
+  const token = bearer();
+  if (token) config.headers.Authorization = token;
   return config;
 });
 
-// Handle 401 globally — but skip redirect for requests marked as optional
+// A login lasts a day. When the server stops accepting yours, AuthContext signs you out.
+let ranOut = () => {};
+export const onLoginRanOut = (run) => { ranOut = run; };
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401 && !error.config?._skipAuthRedirect) {
-      localStorage.removeItem('hireiq_token');
-      localStorage.removeItem('hireiq_user');
-      window.location.href = '/login';
-    }
+    const { response, config } = error;
+    // A late answer to a request from an older login doesn't count against the one you have now
+    if (response?.status === 401 && !config?._skipSignOut && (config.headers.Authorization ?? null) === bearer()) ranOut();
     return Promise.reject(error);
   }
 );
@@ -40,17 +44,19 @@ api.interceptors.response.use(
 // Auth
 export const authAPI = {
   register: (data) => api.post('/auth/register', data),
-  login: (data) => api.post('/auth/login', data),
+  // A wrong password answers 401, which the sign-in page explains itself
+  login: (data) => api.post('/auth/login', data, { _skipSignOut: true }),
   googleLogin: (data) => api.post('/auth/google', data),
 };
 
+// The server answers with `isDefault`, but when saving it only reads `default`, so send both.
+const withDefault = (data) => ({ ...data, default: data.isDefault });
+
 // Resumes (Multi-Resume Profile)
 export const resumeAPI = {
-  // list uses _skipAuthRedirect so a stale/missing token on optional pages
-  // (BulletPolish, InterviewPrep) doesn't forcibly redirect to /login
-  list: () => api.get('/resumes', { _skipAuthRedirect: true }),
-  create: (data) => api.post('/resumes', data),
-  update: (id, data) => api.put(`/resumes/${id}`, data),
+  list: () => api.get('/resumes'),
+  create: (data) => api.post('/resumes', withDefault(data)),
+  update: (id, data) => api.put(`/resumes/${id}`, withDefault(data)),
   delete: (id) => api.delete(`/resumes/${id}`),
   parse: (formData) => api.post('/resumes/parse', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
@@ -60,17 +66,17 @@ export const resumeAPI = {
   }),
 };
 
-// Analysis
+// Analysis. `config` can carry an AbortSignal, so a run can be cancelled.
 export const analysisAPI = {
-  match:          (data) => api.post('/analysis/match',            data),
-  diagnose:       (data) => api.post('/analysis/diagnose',         data),
-  rewriteBullets: (data) => api.post('/analysis/rewrite/bullets',  data),
-  interviewPrep:  (data) => api.post('/analysis/interview-prep',   data),
+  match:          (data, config) => api.post('/analysis/match',            data, config),
+  diagnose:       (data, config) => api.post('/analysis/diagnose',         data, config),
+  rewriteBullets: (data, config) => api.post('/analysis/rewrite/bullets',  data, config),
+  interviewPrep:  (data, config) => api.post('/analysis/interview-prep',   data, config),
 };
 
 // Outreach
 export const outreachAPI = {
-  generate: (data) => api.post('/outreach/generate', data),
+  generate: (data, config) => api.post('/outreach/generate', data, config),
 };
 
 // History (Consolidated Profile History & Legacy Fallback)

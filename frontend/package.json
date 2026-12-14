@@ -10,16 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/geist-mono": "^5.3.0",
-    "@fontsource/geist-sans": "^5.3.0",
-    "@fontsource/inter": "^5.3.0",
     "axios": "^1.19.0",
-    "geist": "^1.7.2",
-    "html2pdf.js": "^0.14.0",
-    "lucide-react": "^1.34.0",
+    "lenis": "^1.3.30",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.2"
+    "react-router-dom": "^7.18.2",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",

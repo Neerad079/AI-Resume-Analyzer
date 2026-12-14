@@ -1,0 +1,17 @@
+.lost { display: flex; flex-direction: column; min-height: 100svh; overflow: clip; }
+.lost__top { padding: 23.5px max(var(--m), (100vw - 1560px) / 2) 0; }
+.lost__main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 5vw; align-items: end; padding: 30px max(var(--m), (100vw - 1560px) / 2) 0; }
+.lost__main > div:first-child { align-self: center; padding-bottom: 60px; }
+.lost h1 { font-size: clamp(54px, 8.4vw, 150px); line-height: .9; margin-left: -.04em; }
+.lost p { margin-top: 24px; font-size: 19px; }
+.lost .acts { margin-top: 32px; }
+/* Seen from the side: a stack of edges that runs off the bottom of the screen */
+.lost__pile { display: flex; flex-direction: column-reverse; align-self: end; translate: 0 10px; }
+.lost__pile i { height: clamp(10px, 1.55svh, 17px); margin-top: 2px; background: linear-gradient(var(--paper), var(--page-dim)); box-shadow: 0 1px 2px rgb(16 19 21 / .3); translate: var(--x) 0; rotate: var(--r); animation: stack .5s calc(var(--i) * 16ms) var(--ease) backwards; }
+@keyframes stack { from { translate: var(--x) -110svh; } }
+@media (max-width: 899px) {
+  .lost__top { padding-top: 14.5px; }
+  .lost__main { grid-template-columns: minmax(0, 1fr); }
+  .lost__main > div:first-child { padding-bottom: 30px; }
+  .lost h1 { font-size: clamp(52px, 15vw, 110px); }
+}

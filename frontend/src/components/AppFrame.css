@@ -1,0 +1,76 @@
+/* The desk around the app's pages: index tabs, then the sheet they belong to */
+.app { --wide: 1560px; --side: max(var(--m), (100vw - var(--wide)) / 2); display: flex; flex-direction: column; min-height: 100svh; }
+.frame { position: sticky; top: 0; z-index: 10; display: flex; align-items: flex-end; gap: 30px; height: 78px; padding: 0 var(--side); background: var(--desk); }
+.frame .logo { align-self: center; }
+.frame .link { align-self: center; }
+.frame__out { margin-left: auto; white-space: nowrap; }
+.tabs { align-self: stretch; overflow: clip; overflow-clip-margin: 0; }
+.tabs ul { display: flex; align-items: flex-end; gap: 1px; height: 100%; padding: 0 4px; }
+.tabs a { position: relative; isolation: isolate; display: block; padding: 12px clamp(13px, 1.15vw, 19px) 13px; font-weight: 500; font-size: 16px; line-height: 1.25; white-space: nowrap; color: var(--dim); translate: 0 6px; transition: translate .35s var(--ease), color .15s; }
+.tabs a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--paper) 48%, var(--desk)); clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%); transition: background-color .15s; }
+.tabs a[aria-current='page'] { translate: 0 0; color: var(--ink); }
+.tabs a[aria-current='page']::before { background: var(--paper); }
+.tabs a:focus-visible { translate: 0 0; color: var(--ink); outline-offset: -5px; }
+@media (hover: hover) {
+  .tabs a:hover { translate: 0 1px; color: var(--ink); }
+  .tabs a:not([aria-current]):hover::before { background: color-mix(in srgb, var(--paper) 78%, var(--desk)); }
+}
+/* The pen is at work on that page, or has finished */
+[data-news] { background: var(--pen-line) 0 100% / 100% 6px no-repeat; padding-bottom: 5px; }
+[data-news='busy'] { animation: scribble 1.5s linear infinite; }
+@keyframes scribble { 0% { background-size: 0 6px; } 60%, 100% { background-size: 100% 6px; } }
+
+.frame__here, .frame__menu { display: none; }
+.sheet { flex: 1; margin: 0 var(--side) var(--m); padding: clamp(26px, 3.2vw, 62px) clamp(20px, 3.7vw, 74px) clamp(56px, 6vw, 110px); background: var(--paper); box-shadow: 0 18px 50px color-mix(in srgb, var(--desk-dim) 55%, transparent); outline: 0; }
+/* Whatever lands on the sheet slides in and settles: the heading first, then what's under it */
+.head, .head ~ *, .tool > form { animation: settle .5s var(--ease) backwards; }
+.head ~ * { animation-delay: .05s; }
+@keyframes settle { from { translate: 0 18px; } }
+
+/* Every page opens with its name and, beside it, what it's for */
+.head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px clamp(28px, 4vw, 76px); align-items: end; margin-bottom: clamp(26px, 3.2vw, 54px); }
+.head h1 { font-size: clamp(44px, 5.3vw, 88px); margin-left: -.035em; padding-bottom: .04em; }
+.head > p, .head__side { padding-bottom: .5em; font-size: 18px; max-width: 33em; }
+.head__side { display: grid; gap: 16px; }
+
+@media (max-width: 1179px) {
+  .tabs, .frame__out { display: none; }
+  .frame { height: 64px; gap: 18px; }
+  .frame__menu { display: block; margin-left: auto; padding: 8px 0; }
+  .frame__here { display: block; position: relative; isolation: isolate; padding: 11px 20px 12px; font-weight: 500; font-size: 16px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame__here::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%); }
+}
+@media (max-width: 699px) {
+  .app { --side: 8px; }
+  .frame { padding: 0 18px; height: 58px; gap: 14px; }
+  .sheet { margin-bottom: 8px; padding: 26px 18px 60px; }
+  .head { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 26px; }
+  .head h1 { font-size: clamp(40px, 12.2vw, 62px); }
+  .head > p, .head__side { padding-bottom: 0; font-size: 17px; }
+}
+
+/* Narrow phones: the mark by itself, so the tab has room for its name */
+@media (max-width: 399px) {
+  .frame .logo svg { width: 30px; }
+  .frame .logo__name { display: none; }
+}
+
+/* The menu on smaller screens: one sheet, slid in from the side */
+.menu { margin: 0 0 0 auto; width: min(430px, calc(100vw - 34px)); max-width: none; height: 100dvh; max-height: none; background: var(--paper); }
+.menu[open] { animation: from-side .4s var(--ease); }
+@keyframes from-side { from { translate: 60px 0; } }
+.menu__in { display: flex; flex-direction: column; min-height: 100%; padding: 20px 26px 30px; }
+.menu__top { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 16px; color: var(--dim); }
+.menu__top button { color: var(--ink); padding: 2px 0; flex: none; }
+.menu ul { margin-bottom: 26px; border-bottom: 1.5px solid var(--rule); }
+.menu li a { position: relative; display: block; padding: 11px 0 12px; border-top: 1.5px solid var(--rule); font: 600 29px/1.1 var(--head); letter-spacing: -.035em; transition: translate .3s var(--ease); }
+.menu li a[aria-current='page']::after { content: 'You’re here'; float: right; margin-top: .3em; font: 400 15px/1.2 var(--body); letter-spacing: 0; color: var(--dim); }
+.menu li a:active { translate: 6px 0; }
+@media (hover: hover) { .menu li a:hover { translate: 6px 0; } }
+.menu__in > .link { align-self: flex-start; margin-top: auto; }
+@media (max-height: 640px) { .menu li a { padding: 7px 0 8px; font-size: 24px; } }
+
+@media print {
+  .frame, .menu, .skip { display: none; }
+  .sheet { margin: 0; padding: 0; box-shadow: none; }
+}

@@ -1,0 +1,67 @@
+/* The form: your sheet on the left, the job on the right */
+.tool__form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 3.6vw, 66px); }
+.tool form > .notice { margin-bottom: 30px; max-width: 760px; }
+.tool__fields { display: flex; flex-direction: column; gap: 26px; }
+.tool__fields h2, .resume h2 { font-size: clamp(27px, 2.1vw, 34px); line-height: 1.05; }
+.tool__go { margin-top: 2px; }
+
+.resume { position: relative; display: flex; flex-direction: column; min-height: clamp(480px, 62svh, 680px); padding: 24px clamp(20px, 1.9vw, 32px) 24px; box-shadow: 0 1px 0 rgb(16 19 21 / .14), 0 18px 34px -8px rgb(16 19 21 / .22); rotate: -.35deg; transition: rotate .4s var(--ease); }
+.resume:focus-within, .resume[data-over] { rotate: 0deg; }
+.resume__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 18px; }
+.resume__top .input { width: auto; max-width: 100%; flex: 0 1 290px; min-height: 46px; padding-block: 8px 9px; background-color: transparent; border-color: var(--ink); }
+.resume__note { padding-bottom: 14px; }
+/* The text stops after a whole line, so the last one you can see is never cut in half */
+.resume__words { flex: 1; display: grid; min-height: 220px; border: solid color-mix(in srgb, var(--ink) 34%, transparent); border-width: 1.5px 0; }
+.resume__words:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.resume__text { width: 100%; height: 100%; height: calc(round(down, 100% - 14px, 24px) + 14px); padding: 14px 2px 0; background: none; border: 0; border-radius: 0; outline: 0; font-size: 16px; line-height: 24px; resize: none; }
+.resume__text::placeholder { color: var(--ink); opacity: .78; }
+.resume .field__error { margin-top: 14px; }
+.resume__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-top: 20px; }
+.resume__foot small { font-size: 15px; }
+.resume__drop { position: absolute; inset: 0; display: grid; place-items: center; background: var(--yours); box-shadow: inset 0 0 0 4px var(--ink); font: 600 clamp(38px, 4vw, 64px)/1 var(--head); letter-spacing: -.045em; pointer-events: none; }
+
+.job { display: flex; flex-direction: column; gap: 20px; }
+.job:has(.job__post) { flex: 1; }
+.job__top { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.job__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.job__post { flex: 1; grid-template-rows: auto 1fr; align-content: stretch; }
+.job__post textarea { height: 100%; }
+.job textarea::placeholder { color: var(--dim); opacity: 1; }
+
+/* The wait */
+.working { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 90px); align-items: center; }
+.working__sheet { height: calc(round(down, clamp(380px, 56svh, 600px), 32px) + 36px); padding: 30px 32px; overflow: hidden; box-shadow: 0 1px 0 rgb(16 19 21 / .14), 0 18px 34px -8px rgb(16 19 21 / .22); rotate: -.6deg; }
+.working__sheet p { font-size: 16px; line-height: 32px; white-space: nowrap; overflow: hidden; }
+.working__sheet span { position: relative; display: inline-block; max-width: 100%; overflow: hidden; vertical-align: top; }
+.working__sheet span::after { content: ''; position: absolute; inset: auto 0 2px; height: 7px; background: var(--pen-line) 0 0 / 100% 100% no-repeat; transform-origin: 0 0; animation: read 10s calc(var(--i) * .5s) linear infinite backwards; }
+@keyframes read { 0% { transform: scaleX(0); opacity: 1; } 5% { transform: scaleX(1); opacity: 1; } 88% { transform: scaleX(1); opacity: 1; } 94%, 100% { transform: scaleX(1); opacity: 0; } }
+.working h2 { font-size: clamp(34px, 3.9vw, 64px); }
+.working__time { margin: 22px 0 14px; font: 600 clamp(64px, 8vw, 132px)/.85 var(--head); letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.working__say p + p { margin-top: 14px; }
+
+/* Around the result: what to do with it above, where to go next below */
+.result { outline: 0; }
+.result > .notice { margin-bottom: 34px; max-width: 760px; }
+.result__acts { margin-bottom: clamp(26px, 3vw, 44px); }
+.nexts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 22px; }
+.nexts a { display: block; height: 100%; padding: 20px 22px 24px; box-shadow: inset 0 0 0 1.5px var(--rule); transition: translate .35s var(--ease), box-shadow .2s; }
+.nexts h3 { font-size: 25px; }
+.nexts p { margin-top: 8px; color: var(--dim); }
+.nexts a:active { translate: 0 2px; }
+@media (hover: hover) { .nexts a:hover { translate: 0 -5px; box-shadow: inset 0 0 0 1.5px var(--ink), 0 14px 24px -12px rgb(16 19 21 / .35); } }
+.result__small { padding-top: 22px; border-top: 1.5px solid var(--ink); color: var(--dim); font-size: 16px; }
+
+@media (max-width: 899px) {
+  .tool__form, .working { grid-template-columns: minmax(0, 1fr); }
+  .resume { min-height: 0; }
+  .resume__words { min-height: 254px; }
+  .job__post textarea { min-height: 220px; }
+  .working__sheet { height: 260px; }
+}
+@media (max-width: 599px) {
+  .resume { margin-inline: -6px; padding: 20px 18px; }
+  .resume__top .input { flex: 1 1 100%; }
+  .job__pair { grid-template-columns: minmax(0, 1fr); }
+  .tool__go .btn { width: 100%; }
+}
+@media print { .tool .acts, .nexts, .result__small { display: none; } }

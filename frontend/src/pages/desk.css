@@ -1,0 +1,109 @@
+/* The desk, your resumes, and your history */
+.desk > .notice, .desk > div > .notice { max-width: 760px; margin-bottom: 30px; }
+.none { max-width: 20em; padding: 10px 0 40px; font: 600 clamp(26px, 2.6vw, 42px)/1.16 var(--head); letter-spacing: -.03em; }
+.head .long { font-size: clamp(38px, 4.1vw, 68px); }
+
+/* Your page, with its own words on it */
+.page { container-type: inline-size; position: relative; aspect-ratio: 210 / 262; overflow: hidden; box-shadow: 0 1px 0 rgb(16 19 21 / .14), 0 16px 32px -10px rgb(16 19 21 / .3); }
+/* Lines that don't fit go to a second column you can't see, so the page always ends on a whole line */
+.page__in { height: 100%; padding: 7.5cqi 7.5cqi 5cqi; columns: 1; column-gap: 9cqi; column-fill: auto; overflow: hidden; font-size: max(7px, 2.35cqi); line-height: 1.5; text-align: left; overflow-wrap: anywhere; }
+.page__name { padding-bottom: .1em; font: 600 3.9em/1 var(--head); letter-spacing: -.045em; }
+.page__head { break-after: avoid; margin-top: .85em; font: 600 1.65em/1.25 var(--head); letter-spacing: -.02em; }
+
+.desk__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(34px, 4.4vw, 84px); align-items: start; margin-bottom: clamp(40px, 5vw, 84px); }
+.desk__mine .page { rotate: -.7deg; }
+.desk__mine .mark { position: absolute; right: 5cqi; top: 3cqi; }
+.desk__mine .mark__pen { font-size: 20cqi; }
+.desk__mine .mark--long .mark__pen { font-size: 11cqi; }
+.desk__mine .mark__of { display: none; }
+/* Keeps the corner free for the ring, so your name and the line under it wrap before it */
+.desk__mine .page__in::before { content: ''; float: right; width: 27cqi; height: 16cqi; }
+.desk__mine .page:has(.mark--long) .page__in::before { width: 34cqi; height: 9cqi; }
+.desk__wait { display: grid; place-items: center; padding: 30px; text-align: center; rotate: -.7deg; }
+.desk__name { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; }
+.desk__name strong { flex: 1 1 100%; font: 600 24px/1.15 var(--head); letter-spacing: -.025em; }
+.desk__name span { flex: 1 1 100%; color: var(--dim); }
+
+/* Five sheets, one per tool, each lying on the one before */
+.shelf li + li { margin-top: -1px; }
+.shelf a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; align-content: center; min-height: 126px; padding: 18px 24px 20px; background: var(--paper); box-shadow: 0 0 0 1px rgb(16 19 21 / .12), 0 -8px 18px -12px rgb(16 19 21 / .24); transition: translate .4s var(--ease), box-shadow .3s; }
+.shelf h2, .shelf p { grid-column: 1; }
+.shelf h2 { font-size: clamp(25px, 2.05vw, 34px); line-height: 1.05; }
+.shelf p { max-width: 34em; color: var(--dim); }
+.shelf b { grid-column: 2; grid-row: 1 / 3; font-size: 62px; font-weight: 400; white-space: nowrap; }
+.shelf a:focus-visible { z-index: 1; }
+.shelf a:active { translate: -4px 0; }
+
+/* Saved results */
+.saved { border-bottom: 1.5px solid var(--rule); }
+.saved li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; border-top: 1.5px solid var(--rule); }
+.saved li:not(:has(> button)) { grid-template-columns: minmax(0, 1fr); }
+.saved a { display: grid; grid-template-columns: minmax(0, 1fr) 96px 130px; align-items: center; gap: 4px 24px; min-height: 80px; padding: 12px 0; transition: translate .3s var(--ease); }
+.saved__what { display: grid; gap: 2px; }
+.saved strong { font: 600 21px/1.2 var(--head); letter-spacing: -.02em; text-decoration: underline solid transparent 1.5px; text-underline-offset: .2em; transition: text-decoration-color .2s; }
+.saved small, .saved__when { font-size: 16px; color: var(--dim); }
+.saved__mark { font-size: 46px; text-align: right; white-space: nowrap; }
+.saved a:active { translate: 4px 0; }
+.sifts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; margin-bottom: 26px; }
+.sifts .sift { margin: 0; }
+.sifts select { width: auto; max-width: 100%; }
+.saved + p { margin-top: 26px; }
+
+/* The resumes, laid out side by side */
+.sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 50px clamp(30px, 3.4vw, 62px); }
+.sheets li { position: relative; }
+.sheets__page { transition: translate .45s var(--ease), rotate .45s var(--ease); }
+.sheets li:nth-child(odd) .sheets__page { rotate: -.6deg; }
+.sheets li:nth-child(even) .sheets__page { rotate: .5deg; }
+.sheets h2 { margin-top: 24px; font-size: 27px; line-height: 1.08; }
+.sheets h2 + p { margin-top: 6px; color: var(--dim); }
+.sheets strong { font-weight: 600; color: var(--ink); }
+.sheets .acts { margin-top: 14px; gap: 8px 22px; }
+/* The button reaches up over the page, so clicking the page changes it too */
+.sheets__change { position: static; }
+.sheets__change::after { content: ''; position: absolute; inset: 0 0 auto; aspect-ratio: 210 / 262; }
+.sheets li:has(.sheets__change:active) .sheets__page { translate: 0 2px; }
+
+@media (hover: hover) {
+  .shelf a:hover { translate: -10px -3px; box-shadow: 0 0 0 1px rgb(16 19 21 / .2), 0 14px 26px -10px rgb(16 19 21 / .34); z-index: 1; }
+  .saved a:hover { translate: 8px 0; }
+  .saved a:hover strong { text-decoration-color: currentcolor; }
+  .sheets li:has(.sheets__change:hover) .sheets__page { translate: 0 -10px; rotate: .8deg; }
+}
+
+/* Adding or changing one */
+.editor { width: min(860px, calc(100vw - 24px)); background: var(--yours); box-shadow: 0 30px 80px rgb(16 19 21 / .4); }
+.editor form { display: grid; gap: 22px; padding: clamp(22px, 3vw, 40px) clamp(18px, 3.2vw, 44px) clamp(26px, 3.2vw, 44px); }
+.editor__top { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.editor h2 { font-size: clamp(32px, 3.4vw, 48px); }
+.editor .input { border-color: var(--ink); }
+.editor textarea { min-height: clamp(160px, 100dvh - 510px, 460px); font-size: 16px; line-height: 1.5; }
+.editor .resume__foot { padding-top: 0; }
+.editor .notice .acts { margin-top: 10px; }
+
+/* The first time: one sheet that takes your resume */
+.first { position: relative; display: grid; gap: 18px; align-content: start; min-height: 560px; padding: clamp(24px, 2.8vw, 44px); rotate: -.7deg; box-shadow: 0 1px 0 rgb(16 19 21 / .14), 0 18px 36px -10px rgb(16 19 21 / .3); }
+.first h2 { font-size: clamp(38px, 4.3vw, 70px); }
+.first > p { font-size: 18px; }
+.first .resume__foot { padding-top: 6px; }
+.first form { display: grid; gap: 14px; }
+.first form label { font-weight: 500; }
+.first .resume__words { min-height: 160px; }
+
+@media (max-width: 899px) {
+  .desk__top { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .desk__mine { width: 100%; max-width: 460px; }
+  .first { min-height: 0; }
+}
+@media (max-width: 599px) {
+  .shelf { margin-inline: -8px; }
+  .shelf a { min-height: 111px; padding: 15px 18px 17px; gap: 2px 16px; }
+  .shelf b { font-size: 48px; }
+  .saved li, .saved li:not(:has(> button)) { position: relative; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .saved a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; min-height: 0; padding: 14px 0 15px; }
+  .saved__when { grid-column: 1; grid-row: 2; }
+  .saved__mark { grid-column: 2; grid-row: 1; font-size: 42px; }
+  .saved li > button { position: absolute; right: 0; bottom: 14px; }
+  .first { margin-inline: -6px; }
+}
+@media print { .shelf, .desk .acts, .desk__name { display: none; } }

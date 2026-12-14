@@ -1,192 +1,139 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import desk from '../assets/pile/desk.webp';
+import marked from '../assets/pile/marked.webp';
+import phone from '../assets/pile/phone.webp';
+import Logo from '../components/Logo';
 import { useAuth } from '../context/AuthContext';
-import { ArrowRight, UploadCloud, FileSearch, CheckCircle2, Sparkles, Cpu, ShieldCheck, Zap } from 'lucide-react';
-import DotGridBG from '../components/DotGridBG';
-import './Dashboard.css';
+import { useTitle } from '../hooks/useTitle';
+import { TOOLS } from '../lib/tools';
 import './LandingPage.css';
+
+// One sample result per tool, all from the sample resume in the pile
+const SAMPLES = {
+  RECRUITER_MATCH: ['72', 'Submit with tailoring'], DIAGNOSER: ['7 and 4', 'out of 10'], POLISH_BULLETS: ['C to S', 'one bullet'],
+  INTERVIEW_PREP: ['4', 'questions to expect'], OUTREACH: ['206', 'of 300 characters'],
+};
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function LandingPage() {
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const [still, setStill] = useState(calm); // no motion wanted, or no WebGL: pictures instead of the 3D pile
+  const [ready, setReady] = useState(false);
+  const view = useRef(null), story = useRef(null), count = useRef(null), pulling = useRef(false);
+  useTitle();
 
-  const handleStart = () => {
-    if (user) {
-      navigate('/dashboard');
-    } else {
-      navigate('/login');
-    }
-  };
+  useEffect(() => {
+    if (still) return undefined;
+    let stop, left = false;
+    const counter = count.current, [number, label] = counter.children, tight = matchMedia('(max-aspect-ratio: 9/10), (max-height: 520px)');
+    import('../pile/run').then(({ run }) => {
+      if (left) return;
+      stop = run({
+        view: view.current, chapters: [...story.current.children], pull: () => pulling.current,
+        onReady: () => setReady(true), onFail: () => setStill(true),
+        onCount(n, s) {
+          number.textContent = n;
+          label.textContent = s < 1.8 ? 'in the pile' : s < 3.7 ? 'left, and yours is next' : 'left, yours on top';
+          counter.classList.toggle('is-off', (s > 2.12 && s < 4.05) || s > 4.72 || (tight.matches && s < 0.2)); // your sheet needs the room
+        },
+      });
+    }).catch(() => setStill(true));
+    return () => { left = true; stop?.(); };
+  }, [still]);
+
+  const pull = (on) => () => { pulling.current = on; };
+  const check = user ? '/diagnose' : '/register';
 
   return (
-    <div
-      className="landing-page"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        minHeight: '100vh',
-        position: 'relative',
-        overflow: 'hidden',
-        background: 'transparent',
-      }}
-    >
-      {/* Framer-style Dot Grid Animated Background covering the ENTIRE Landing Page */}
-      <DotGridBG />
-
-      {/* Top Navbar */}
-      <header className="landing-nav" style={{ position: 'relative', zIndex: 10 }}>
-        <div className="landing-nav-inner">
-          <div className="landing-brand" onClick={() => navigate('/')}>
-            <span className="brand-text">HireIQ</span>
-          </div>
-
-          <nav className="landing-links">
-            <Link to="/dashboard" className="landing-link">Dashboard</Link>
-            <Link to="/history" className="landing-link">History</Link>
-            <Link to="/analyze" className="landing-link">Analyze</Link>
-          </nav>
-
-          <div className="landing-actions">
-            {user ? (
-              <button className="btn btn-primary" onClick={() => navigate('/dashboard')}>
-                Go to Dashboard
-              </button>
-            ) : (
-              <>
-                <Link to="/login" className="btn btn-ghost">Log In</Link>
-                <Link to="/register" className="btn btn-primary">Get Started</Link>
-              </>
-            )}
-          </div>
-        </div>
+    <div className={`land ${still ? 'is-still' : 'is-moving'}`} id="top">
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="top">
+        <a className="logo" href="#top"><Logo /></a>
+        <nav aria-label="Main">
+          <a href="#how">What happens to it</a>
+          <a href="#tools">Five tools</a>
+          {user ? <Link to="/dashboard">My desk</Link> : <Link to="/login">Log in</Link>}
+        </nav>
       </header>
 
-      {/* Main Canvas */}
-      <main style={{ flex: 1, position: 'relative', zIndex: 1 }}>
-        {/* Hero Section */}
-        <section
-          className="hero-section hero-section-relative"
-          style={{
-            textAlign: 'center',
-            padding: '5rem 1.5rem 3.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'transparent',
-          }}
-        >
-          <div style={{ maxWidth: '890px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div className="hero-badge hero-badge-anim" style={{ marginBottom: '1.5rem' }}>
-              <span>AI-Powered Optimization</span>
-            </div>
-
-            <h1 className="hero-title hero-title-anim">
-              <span className="gradient-text-anim">Beat the ATS.</span><br />
-              <span>Land the Interview.</span>
-            </h1>
-
-            <p className="hero-subtitle hero-subtitle-anim">
-              Stop guessing what hiring managers want. Our AI analyzes your resume against target job descriptions, uncovering missing keywords and formatting flaws instantly.
-            </p>
-
-            <div className="hero-cta-group hero-cta-anim" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
-              <button className="btn btn-primary btn-lg hero-btn hero-btn-interactive" onClick={handleStart} style={{ padding: '0.875rem 2.25rem', fontSize: '1.0625rem', height: '52px', borderRadius: 'var(--radius-md)' }}>
-                <span>Analyze My Resume</span>
-                <ArrowRight size={19} />
-              </button>
-              <p className="cta-note" style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>No credit card required.</p>
-            </div>
+      <main id="main">
+        <div className="stage">
+          <div className={`view ${ready ? 'is-ready' : ''}`} ref={view} aria-hidden="true">
+            {still && <picture><source media="(max-aspect-ratio: 9/10)" srcSet={phone} /><img className="still" src={desk} alt="" width="1440" height="900" /></picture>}
+            {!still && <p className="count" ref={count}><b /> <span /></p>}
           </div>
+
+          <div className="story" ref={story}>
+            <section className="ch hero">
+              <div className="say">
+                <h1>There are 240 resumes in this pile. <em>Yours is the yellow one.</em></h1>
+                <p>HireIQ finds what gets a resume passed over, first by software and then by a recruiter, so you can fix yours before you apply.</p>
+                <p className="acts"><Link className="btn" to={check} onPointerEnter={pull(true)} onPointerLeave={pull(false)} onFocus={pull(true)} onBlur={pull(false)}><span>Check my resume</span></Link></p>
+              </div>
+            </section>
+
+            <section className="ch ch--deal" id="how">
+              <div className="slip">
+                <h2>Software goes through it first</h2>
+                <p>It looks for the words in the job post. If they’re missing, or it can’t read the page, it goes on to the next one.</p>
+              </div>
+            </section>
+
+            <section className="ch">
+              <div className="slip">
+                <h2>Then a person gets to yours</h2>
+                <p>You never find out what they thought. You just don’t hear back.</p>
+              </div>
+            </section>
+
+            <section className="ch ch--mark">
+              <div className="slip">
+                <h2>HireIQ gets to it before they do</h2>
+                <ul>
+                  <li>A score against the job post, out of 100.</li>
+                  <li>Anything on the page the software misreads.</li>
+                  <li>Bullets that say what you did and leave out what changed.</li>
+                  <li>Skills the job asks for that your page doesn’t mention.</li>
+                </ul>
+                {still && <img className="still2" src={marked} width="900" height="1273" loading="lazy" alt="The yellow sample resume with pen marks on it: a score of 72, the phone icon circled, two bullets underlined, and A/B testing added under skills." />}
+              </div>
+            </section>
+
+            <section className="ch ch--back">
+              <div className="slip">
+                <h2><span>We can’t move you up the pile.</span> <span>A better page can.</span></h2>
+                <p>The new lines here are a sample. Yours get a gap where your own number goes, because only you know it.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section className="tools" id="tools" aria-labelledby="tools-h">
+          <h2 id="tools-h">Five ways to fix the page</h2>
+          <ol>
+            {TOOLS.map((t) => (
+              <li key={t.id}>
+                <Link to={t.path}><h3>{t.name}</h3><p>{t.line}</p><b>{SAMPLES[t.id][0]} <small>{SAMPLES[t.id][1]}</small></b></Link>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* Key Capabilities */}
-        <section
-          className="social-proof hero-section-relative"
-          style={{
-            padding: '2.5rem 1.5rem',
-            borderTop: '1px solid var(--border-color)',
-            borderBottom: '1px solid var(--border-color)',
-            background: 'rgba(255, 255, 255, 0.35)',
-            backdropFilter: 'blur(8px)',
-            textAlign: 'center',
-          }}
-        >
-          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-            <p className="social-proof-label" style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '1.25rem' }}>
-              Engineered with Modern Hiring Intelligence
-            </p>
-            <div className="capabilities-grid">
-              <div className="capability-chip">
-                <Sparkles size={16} color="var(--color-primary)" />
-                <span>Google X-Y-Z Formula</span>
-              </div>
-              <div className="capability-chip">
-                <Cpu size={16} color="var(--color-primary)" />
-                <span>ATS Parsing Engine</span>
-              </div>
-              <div className="capability-chip">
-                <ShieldCheck size={16} color="var(--color-primary)" />
-                <span>Recruiter Intelligence</span>
-              </div>
-              <div className="capability-chip">
-                <Zap size={16} color="var(--color-primary)" />
-                <span>Real-time Tailoring</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* How it Works */}
-        <section className="how-it-works hero-section-relative" style={{ padding: '4.5rem 1.5rem', background: 'transparent' }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-              <h2 style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-heading)', marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>How it Works</h2>
-              <p style={{ fontSize: '1.0625rem', color: 'var(--text-secondary)' }}>Three simple steps to a perfectly tailored resume.</p>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
-              {/* Step 1 */}
-              <div className="step-card glass-panel" style={{ padding: '2.25rem 2rem', borderRadius: 'var(--radius-xl)', textAlign: 'center', background: 'rgba(255, 255, 255, 0.65)', backdropFilter: 'blur(12px)', border: '1px solid var(--border-color)' }}>
-                <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--bg-surface-low)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', border: '1px solid var(--border-color)' }}>
-                  <UploadCloud size={26} color="var(--color-primary)" />
-                </div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-heading)', marginBottom: '0.5rem' }}>1. Upload</h3>
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>Upload your current resume in PDF or DOCX format. We support most standard layouts.</p>
-              </div>
-
-              {/* Step 2 */}
-              <div className="step-card glass-panel" style={{ padding: '2.25rem 2rem', borderRadius: 'var(--radius-xl)', textAlign: 'center', background: 'rgba(255, 255, 255, 0.65)', backdropFilter: 'blur(12px)', border: '1px solid var(--border-color)' }}>
-                <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--bg-surface-low)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', border: '1px solid var(--border-color)' }}>
-                  <FileSearch size={26} color="var(--color-primary)" />
-                </div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-heading)', marginBottom: '0.5rem' }}>2. Analyze</h3>
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>Paste the job description. Our AI compares your resume to the exact requirements.</p>
-              </div>
-
-              {/* Step 3 */}
-              <div className="step-card glass-panel" style={{ padding: '2.25rem 2rem', borderRadius: 'var(--radius-xl)', textAlign: 'center', background: 'rgba(255, 255, 255, 0.65)', backdropFilter: 'blur(12px)', border: '1px solid var(--border-color)' }}>
-                <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--bg-surface-low)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', border: '1px solid var(--border-color)' }}>
-                  <CheckCircle2 size={26} color="var(--color-secondary)" />
-                </div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-heading)', marginBottom: '0.5rem' }}>3. Optimize</h3>
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>Get actionable suggestions to improve your match score and bypass ATS filters.</p>
-              </div>
-            </div>
-          </div>
+        <section className="end yours">
+          <h2>Pull yours out.</h2>
+          <p className="acts"><Link className="btn" to={check}><span>Check my resume</span></Link></p>
+          <p>Free. Upload a PDF or DOCX, or paste the text.</p>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer style={{ borderTop: '1px solid var(--border-color)', background: 'rgba(255, 255, 255, 0.4)', backdropFilter: 'blur(8px)', padding: '2rem 1.5rem', position: 'relative', zIndex: 1 }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-          <div>
-            <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-heading)', display: 'block', marginBottom: '0.25rem' }}>HireIQ</span>
-            <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>© 2026 HireIQ. Professional AI Resume Optimization.</p>
-          </div>
-        </div>
+      <footer className="foot">
+        <p>Sample resume and results. 240 is how many sheets are in the picture.</p>
+        <nav aria-label="Footer">
+          {user ? <Link to="/dashboard">My desk</Link> : <><Link to="/login">Log in</Link><Link to="/register">Create account</Link></>}
+          <a href="https://github.com/Neerad079/AI-Resume-Analyzer">Source on GitHub</a>
+        </nav>
       </footer>
     </div>
   );
 }
-
-
