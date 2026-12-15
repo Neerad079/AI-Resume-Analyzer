@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" role="img" aria-label="Animated state diagram of one run in the browser: FORM, then WORKING, then RESULT, then SAVED, or FAILED, with Cancel and Change it and run again going back to the form">
+  <style>
+    @keyframes s0 { 0%, 1.500% { fill: #ffffff; } 3.250%, 19.000% { fill: #101315; } 21.000%, 100% { fill: #ffffff; } }
+    @keyframes s0t { 0%, 1.500% { fill: #101315; } 3.250%, 19.000% { fill: #ffffff; } 21.000%, 100% { fill: #101315; } }
+    .s0 { animation: s0 20.0s linear infinite; }
+    .s0t { animation: s0t 20.0s linear infinite; }
+    @keyframes s1 { 0%, 19.500% { fill: #ffffff; } 21.250%, 40.000% { fill: #101315; } 42.000%, 100% { fill: #ffffff; } }
+    @keyframes s1t { 0%, 19.500% { fill: #101315; } 21.250%, 40.000% { fill: #ffffff; } 42.000%, 100% { fill: #101315; } }
+    .s1 { animation: s1 20.0s linear infinite; }
+    .s1t { animation: s1t 20.0s linear infinite; }
+    @keyframes s2 { 0%, 40.500% { fill: #ffffff; } 42.250%, 60.000% { fill: #101315; } 62.000%, 100% { fill: #ffffff; } }
+    @keyframes s2t { 0%, 40.500% { fill: #101315; } 42.250%, 60.000% { fill: #ffffff; } 62.000%, 100% { fill: #101315; } }
+    .s2 { animation: s2 20.0s linear infinite; }
+    .s2t { animation: s2t 20.0s linear infinite; }
+    @keyframes s3 { 0%, 60.500% { fill: #ffffff; } 62.250%, 77.500% { fill: #101315; } 79.500%, 100% { fill: #ffffff; } }
+    @keyframes s3t { 0%, 60.500% { fill: #101315; } 62.250%, 77.500% { fill: #ffffff; } 79.500%, 100% { fill: #101315; } }
+    .s3 { animation: s3 20.0s linear infinite; }
+    .s3t { animation: s3t 20.0s linear infinite; }
+    @keyframes f { 0%, 78.000% { fill: #ffffff; } 79.750%, 97.500% { fill: #d41b12; } 99.500%, 100% { fill: #ffffff; } }
+    @keyframes ft { 0%, 78.000% { fill: #d41b12; } 79.750%, 97.500% { fill: #ffffff; } 99.500%, 100% { fill: #d41b12; } }
+    .f { animation: f 20.0s linear infinite; }
+    .ft { animation: ft 20.0s linear infinite; }
+    @keyframes ar0 { 0%, 17.250% { stroke-dashoffset: 56.7; } 19.500%, 98.500% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 56.7; } }
+    .ar0 { stroke-dasharray: 56.7; animation: ar0 20.0s ease-in-out infinite; }
+    @keyframes ar1 { 0%, 38.250% { stroke-dashoffset: 56.7; } 40.500%, 98.500% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 56.7; } }
+    .ar1 { stroke-dasharray: 56.7; animation: ar1 20.0s ease-in-out infinite; }
+    @keyframes ar2 { 0%, 58.250% { stroke-dashoffset: 56.7; } 60.500%, 98.500% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 56.7; } }
+    .ar2 { stroke-dasharray: 56.7; animation: ar2 20.0s ease-in-out infinite; }
+    @keyframes l00-show { 0%, 2.450% { opacity: 0; } 2.500%, 18.750% { opacity: 1; } 20.500%, 100% { opacity: 0; } }
+    @keyframes l00-wipe { 0%, 2.500% { transform: translateX(0px); } 4.440%, 100% { transform: translateX(40.6px); } }
+    .l00 { animation: l00-show 20.0s linear infinite; }
+    .l00-c { animation: l00-wipe 20.0s steps(4, end) infinite; }
+    @keyframes l01-show { 0%, 4.950% { opacity: 0; } 5.000%, 18.750% { opacity: 1; } 20.500%, 100% { opacity: 0; } }
+    @keyframes l01-wipe { 0%, 5.000% { transform: translateX(0px); } 12.500%, 100% { transform: translateX(456.9px); } }
+    .l01 { animation: l01-show 20.0s linear infinite; }
+    .l01-c { animation: l01-wipe 20.0s steps(55, end) infinite; }
+    @keyframes l02-show { 0%, 7.450% { opacity: 0; } 7.500%, 18.750% { opacity: 1; } 20.500%, 100% { opacity: 0; } }
+    @keyframes l02-wipe { 0%, 7.500% { transform: translateX(0px); } 14.720%, 100% { transform: translateX(432.2px); } }
+    .l02 { animation: l02-show 20.0s linear infinite; }
+    .l02-c { animation: l02-wipe 20.0s steps(52, end) infinite; }
+    @keyframes l10-show { 0%, 20.450% { opacity: 0; } 20.500%, 39.750% { opacity: 1; } 41.500%, 100% { opacity: 0; } }
+    @keyframes l10-wipe { 0%, 20.500% { transform: translateX(0px); } 25.190%, 100% { transform: translateX(269.3px); } }
+    .l10 { animation: l10-show 20.0s linear infinite; }
+    .l10-c { animation: l10-wipe 20.0s steps(29, end) infinite; }
+    @keyframes l11-show { 0%, 22.950% { opacity: 0; } 23.000%, 39.750% { opacity: 1; } 41.500%, 100% { opacity: 0; } }
+    @keyframes l11-wipe { 0%, 23.000% { transform: translateX(0px); } 30.500%, 100% { transform: translateX(456.9px); } }
+    .l11 { animation: l11-show 20.0s linear infinite; }
+    .l11-c { animation: l11-wipe 20.0s steps(55, end) infinite; }
+    @keyframes l12-show { 0%, 25.450% { opacity: 0; } 25.500%, 39.750% { opacity: 1; } 41.500%, 100% { opacity: 0; } }
+    @keyframes l12-wipe { 0%, 25.500% { transform: translateX(0px); } 33.000%, 100% { transform: translateX(465.2px); } }
+    .l12 { animation: l12-show 20.0s linear infinite; }
+    .l12-c { animation: l12-wipe 20.0s steps(56, end) infinite; }
+    @keyframes l20-show { 0%, 41.450% { opacity: 0; } 41.500%, 59.750% { opacity: 1; } 61.500%, 100% { opacity: 0; } }
+    @keyframes l20-wipe { 0%, 41.500% { transform: translateX(0px); } 46.300%, 100% { transform: translateX(278.5px); } }
+    .l20 { animation: l20-show 20.0s linear infinite; }
+    .l20-c { animation: l20-wipe 20.0s steps(30, end) infinite; }
+    @keyframes l21-show { 0%, 43.950% { opacity: 0; } 44.000%, 59.750% { opacity: 1; } 61.500%, 100% { opacity: 0; } }
+    @keyframes l21-wipe { 0%, 44.000% { transform: translateX(0px); } 51.500%, 100% { transform: translateX(481.6px); } }
+    .l21 { animation: l21-show 20.0s linear infinite; }
+    .l21-c { animation: l21-wipe 20.0s steps(58, end) infinite; }
+    @keyframes l22-show { 0%, 46.450% { opacity: 0; } 46.500%, 59.750% { opacity: 1; } 61.500%, 100% { opacity: 0; } }
+    @keyframes l22-wipe { 0%, 46.500% { transform: translateX(0px); } 50.750%, 100% { transform: translateX(209.9px); } }
+    .l22 { animation: l22-show 20.0s linear infinite; }
+    .l22-c { animation: l22-wipe 20.0s steps(25, end) infinite; }
+    @keyframes l30-show { 0%, 61.450% { opacity: 0; } 61.500%, 77.250% { opacity: 1; } 79.000%, 100% { opacity: 0; } }
+    @keyframes l30-wipe { 0%, 61.500% { transform: translateX(0px); } 65.200%, 100% { transform: translateX(187.0px); } }
+    .l30 { animation: l30-show 20.0s linear infinite; }
+    .l30-c { animation: l30-wipe 20.0s steps(20, end) infinite; }
+    @keyframes l31-show { 0%, 63.950% { opacity: 0; } 64.000%, 77.250% { opacity: 1; } 79.000%, 100% { opacity: 0; } }
+    @keyframes l31-wipe { 0%, 64.000% { transform: translateX(0px); } 70.890%, 100% { transform: translateX(407.5px); } }
+    .l31 { animation: l31-show 20.0s linear infinite; }
+    .l31-c { animation: l31-wipe 20.0s steps(49, end) infinite; }
+    @keyframes l32-show { 0%, 66.450% { opacity: 0; } 66.500%, 77.250% { opacity: 1; } 79.000%, 100% { opacity: 0; } }
+    @keyframes l32-wipe { 0%, 66.500% { transform: translateX(0px); } 70.970%, 100% { transform: translateX(226.3px); } }
+    .l32 { animation: l32-show 20.0s linear infinite; }
+    .l32-c { animation: l32-wipe 20.0s steps(27, end) infinite; }
+    @keyframes l40-show { 0%, 78.950% { opacity: 0; } 79.000%, 97.250% { opacity: 1; } 99.000%, 100% { opacity: 0; } }
+    @keyframes l40-wipe { 0%, 79.000% { transform: translateX(0px); } 83.030%, 100% { transform: translateX(214.4px); } }
+    .l40 { animation: l40-show 20.0s linear infinite; }
+    .l40-c { animation: l40-wipe 20.0s steps(23, end) infinite; }
+    @keyframes l41-show { 0%, 81.450% { opacity: 0; } 81.500%, 97.250% { opacity: 1; } 99.000%, 100% { opacity: 0; } }
+    @keyframes l41-wipe { 0%, 81.500% { transform: translateX(0px); } 89.000%, 100% { transform: translateX(465.2px); } }
+    .l41 { animation: l41-show 20.0s linear infinite; }
+    .l41-c { animation: l41-wipe 20.0s steps(56, end) infinite; }
+  </style>
+  <rect width="980" height="560" fill="#d9dddf"/>
+  <text x="30" y="48" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="750" letter-spacing="-.4" fill="#101315">A run, in your browser</text>
+  <text x="30" y="72" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" fill="#434a4e">Kept in DeskProvider, so it carries on while you look at other pages</text>
+  
+  <rect x="30.0" y="196" width="180" height="66" class="s0" stroke="#101315" stroke-width="1.5"/>
+  <text x="120.0" y="226" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" class="s0t">FORM</text>
+  <text x="120.0" y="246" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" class="s0t">your resume and the job</text>
+  <rect x="276.7" y="196" width="180" height="66" class="s1" stroke="#101315" stroke-width="1.5"/>
+  <text x="366.7" y="226" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" class="s1t">WORKING</text>
+  <text x="366.7" y="246" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" class="s1t">the pen reads your page</text>
+  <rect x="523.3" y="196" width="180" height="66" class="s2" stroke="#101315" stroke-width="1.5"/>
+  <text x="613.3" y="226" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" class="s2t">RESULT</text>
+  <text x="613.3" y="246" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" class="s2t">marked in red</text>
+  <rect x="770.0" y="196" width="180" height="66" class="s3" stroke="#101315" stroke-width="1.5"/>
+  <text x="860.0" y="226" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" class="s3t">SAVED</text>
+  <text x="860.0" y="246" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" class="s3t">kept with that resume</text>
+  <rect x="276.7" y="318" width="180" height="58" class="f" stroke="#d41b12" stroke-width="1.5"/>
+  <text x="366.7" y="344" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" class="ft">FAILED</text>
+  <text x="366.7" y="362" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" class="ft">the reason, then the form</text><line x1="215.0" y1="229.0" x2="271.7" y2="229.0" stroke="#c8ced1" stroke-width="2"/><line class="ar0" x1="215.0" y1="229.0" x2="271.7" y2="229.0" stroke="#101315" stroke-width="2.5"/><path d="M263.7,224.0 L271.7,229.0 L263.7,234.0" fill="none" stroke="#101315" stroke-width="2"/><line x1="461.7" y1="229.0" x2="518.3" y2="229.0" stroke="#c8ced1" stroke-width="2"/><line class="ar1" x1="461.7" y1="229.0" x2="518.3" y2="229.0" stroke="#101315" stroke-width="2.5"/><path d="M510.3,224.0 L518.3,229.0 L510.3,234.0" fill="none" stroke="#101315" stroke-width="2"/><line x1="708.3" y1="229.0" x2="765.0" y2="229.0" stroke="#c8ced1" stroke-width="2"/><line class="ar2" x1="708.3" y1="229.0" x2="765.0" y2="229.0" stroke="#101315" stroke-width="2.5"/><path d="M757.0,224.0 L765.0,229.0 L757.0,234.0" fill="none" stroke="#101315" stroke-width="2"/><path d="M366.7,196 C366.7,140 146.0,140 146.0,192" fill="none" stroke="#7a8388" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M141.0,184 L146.0,193 L151.0,184" fill="none" stroke="#7a8388" stroke-width="1.5"/><text x="256.3" y="148.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#434a4e">Cancel</text><path d="M613.3,196 C613.3,84 94.0,84 94.0,192" fill="none" stroke="#7a8388" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M89.0,184 L94.0,193 L99.0,184" fill="none" stroke="#7a8388" stroke-width="1.5"/><text x="353.7" y="106.0" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#434a4e">Change it and run again</text><line x1="366.7" y1="266" x2="366.7" y2="313" stroke="#d41b12" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M361.7,306 L366.7,314 L371.7,306" fill="none" stroke="#d41b12" stroke-width="1.5"/><path d="M272.7,347 C160.0,347 120.0,338 120.0,270" fill="none" stroke="#7a8388" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M115.0,277 L120.0,268 L125.0,277" fill="none" stroke="#7a8388" stroke-width="1.5"/><rect x="30" y="400" width="920" height="134" fill="#ffffff" stroke="#c8ced1"/>
+  <g class="l00">
+    <clipPath id="l00-clip"><rect x="50" y="425" width="870.0" height="24.0"/></clipPath>
+    <g clip-path="url(#l00-clip)">
+      <text x="52" y="440" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#101315" xml:space="preserve">FORM</text>
+      <rect class="l00-c" x="51" y="425" width="870.0" height="24.0" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l01">
+    <clipPath id="l01-clip"><rect x="50" y="454.5" width="870.0" height="21.6"/></clipPath>
+    <g clip-path="url(#l01-clip)">
+      <text x="52" y="468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#434a4e" xml:space="preserve">pick a resume and paste the job; the job you type stays</text>
+      <rect class="l01-c" x="51" y="454.5" width="870.0" height="21.6" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l02">
+    <clipPath id="l02-clip"><rect x="50" y="482.5" width="870.0" height="21.6"/></clipPath>
+    <g clip-path="url(#l02-clip)">
+      <text x="52" y="496" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#434a4e" xml:space="preserve">while you move between tools, so you fill it in once</text>
+      <rect class="l02-c" x="51" y="482.5" width="870.0" height="21.6" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l10">
+    <clipPath id="l10-clip"><rect x="50" y="425" width="870.0" height="24.0"/></clipPath>
+    <g clip-path="url(#l10-clip)">
+      <text x="52" y="440" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#101315" xml:space="preserve">Press the button  -&gt;  WORKING</text>
+      <rect class="l10-c" x="51" y="425" width="870.0" height="24.0" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l11">
+    <clipPath id="l11-clip"><rect x="50" y="454.5" width="870.0" height="21.6"/></clipPath>
+    <g clip-path="url(#l11-clip)">
+      <text x="52" y="468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#434a4e" xml:space="preserve">the pen reads down your page and the clock counts. Open</text>
+      <rect class="l11-c" x="51" y="454.5" width="870.0" height="21.6" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l12">
+    <clipPath id="l12-clip"><rect x="50" y="482.5" width="870.0" height="21.6"/></clipPath>
+    <g clip-path="url(#l12-clip)">
+      <text x="52" y="496" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#434a4e" xml:space="preserve">another tab and it carries on, its tab scribbling in red</text>
+      <rect class="l12-c" x="51" y="482.5" width="870.0" height="21.6" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l20">
+    <clipPath id="l20-clip"><rect x="50" y="425" width="870.0" height="24.0"/></clipPath>
+    <g clip-path="url(#l20-clip)">
+      <text x="52" y="440" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#101315" xml:space="preserve">The answer arrives  -&gt;  RESULT</text>
+      <rect class="l20-c" x="51" y="425" width="870.0" height="24.0" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l21">
+    <clipPath id="l21-clip"><rect x="50" y="454.5" width="870.0" height="21.6"/></clipPath>
+    <g clip-path="url(#l21-clip)">
+      <text x="52" y="468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#434a4e" xml:space="preserve">the score is ringed in red; a tab you left gets a red line</text>
+      <rect class="l21-c" x="51" y="454.5" width="870.0" height="21.6" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l22">
+    <clipPath id="l22-clip"><rect x="50" y="482.5" width="870.0" height="21.6"/></clipPath>
+    <g clip-path="url(#l22-clip)">
+      <text x="52" y="496" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#434a4e" xml:space="preserve">until you come back to it</text>
+      <rect class="l22-c" x="51" y="482.5" width="870.0" height="21.6" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l30">
+    <clipPath id="l30-clip"><rect x="50" y="425" width="870.0" height="24.0"/></clipPath>
+    <g clip-path="url(#l30-clip)">
+      <text x="52" y="440" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#101315" xml:space="preserve">Save this  -&gt;  SAVED</text>
+      <rect class="l30-c" x="51" y="425" width="870.0" height="24.0" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l31">
+    <clipPath id="l31-clip"><rect x="50" y="454.5" width="870.0" height="21.6"/></clipPath>
+    <g clip-path="url(#l31-clip)">
+      <text x="52" y="468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#434a4e" xml:space="preserve">kept with that resume in History. Text you pasted</text>
+      <rect class="l31-c" x="51" y="454.5" width="870.0" height="21.6" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l32">
+    <clipPath id="l32-clip"><rect x="50" y="482.5" width="870.0" height="21.6"/></clipPath>
+    <g clip-path="url(#l32-clip)">
+      <text x="52" y="496" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#434a4e" xml:space="preserve">becomes one of your resumes</text>
+      <rect class="l32-c" x="51" y="482.5" width="870.0" height="21.6" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l40">
+    <clipPath id="l40-clip"><rect x="50" y="425" width="870.0" height="24.0"/></clipPath>
+    <g clip-path="url(#l40-clip)">
+      <text x="52" y="440" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#101315" xml:space="preserve">If it fails  -&gt;  FAILED</text>
+      <rect class="l40-c" x="51" y="425" width="870.0" height="24.0" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="l41">
+    <clipPath id="l41-clip"><rect x="50" y="454.5" width="870.0" height="21.6"/></clipPath>
+    <g clip-path="url(#l41-clip)">
+      <text x="52" y="468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#434a4e" xml:space="preserve">the reason in plain words, over your form as you left it</text>
+      <rect class="l41-c" x="51" y="454.5" width="870.0" height="21.6" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270" role="img" aria-label="HireIQ: find what gets your resume passed over, and fix it before you apply. The five tools are typed out one by one while a red pen marks a yellow resume.">
+  <defs><filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#101315" flood-opacity=".18"/></filter></defs>
+  <style>
+    @keyframes cross {
+      0%, 37.500% { transform: translateX(0px); animation-timing-function: cubic-bezier(.2, .85, .2, 1); }
+      40.625%, 85.000% { transform: translateX(-64px); animation-timing-function: cubic-bezier(.2, .85, .2, 1); }
+      88.125%, 100% { transform: translateX(0px); }
+    }
+    .cross { animation: cross 16.0s linear infinite; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .rise { animation: rise .9s cubic-bezier(.2, .85, .2, 1) both; }
+    @keyframes tl0-show { 0%, 1.500% { opacity: 0; } 1.562%, 17.188% { opacity: 1; } 19.375%, 100% { opacity: 0; } }
+    @keyframes tl0-wipe { 0%, 1.562% { transform: translateX(0px); } 10.312%, 100% { transform: translateX(453.0px); } }
+    .tl0 { animation: tl0-show 16.0s linear infinite; }
+    .tl0-c { animation: tl0-wipe 16.0s steps(46, end) infinite; }
+    @keyframes tl1-show { 0%, 21.500% { opacity: 0; } 21.562%, 37.188% { opacity: 1; } 39.375%, 100% { opacity: 0; } }
+    @keyframes tl1-wipe { 0%, 21.562% { transform: translateX(0px); } 30.312%, 100% { transform: translateX(540.8px); } }
+    .tl1 { animation: tl1-show 16.0s linear infinite; }
+    .tl1-c { animation: tl1-wipe 16.0s steps(55, end) infinite; }
+    @keyframes tl2-show { 0%, 41.500% { opacity: 0; } 41.562%, 57.188% { opacity: 1; } 59.375%, 100% { opacity: 0; } }
+    @keyframes tl2-wipe { 0%, 41.562% { transform: translateX(0px); } 50.313%, 100% { transform: translateX(579.8px); } }
+    .tl2 { animation: tl2-show 16.0s linear infinite; }
+    .tl2-c { animation: tl2-wipe 16.0s steps(59, end) infinite; }
+    @keyframes tl3-show { 0%, 61.500% { opacity: 0; } 61.563%, 77.188% { opacity: 1; } 79.375%, 100% { opacity: 0; } }
+    @keyframes tl3-wipe { 0%, 61.563% { transform: translateX(0px); } 70.313%, 100% { transform: translateX(589.6px); } }
+    .tl3 { animation: tl3-show 16.0s linear infinite; }
+    .tl3-c { animation: tl3-wipe 16.0s steps(60, end) infinite; }
+    @keyframes tl4-show { 0%, 81.500% { opacity: 0; } 81.562%, 97.188% { opacity: 1; } 99.375%, 100% { opacity: 0; } }
+    @keyframes tl4-wipe { 0%, 81.562% { transform: translateX(0px); } 90.312%, 100% { transform: translateX(550.6px); } }
+    .tl4 { animation: tl4-show 16.0s linear infinite; }
+    .tl4-c { animation: tl4-wipe 16.0s steps(56, end) infinite; }
+    @keyframes m7 {
+      0%, 4.375% { stroke-dashoffset: 1; opacity: 1; }
+      6.375%, 94.375% { stroke-dashoffset: 0; opacity: 1; }
+      97.500%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .m7 { stroke-dasharray: 1; animation: m7 16.0s cubic-bezier(.5, .1, .3, 1) infinite; }
+    @keyframes m2 {
+      0%, 6.375% { stroke-dashoffset: 1; opacity: 1; }
+      8.625%, 94.375% { stroke-dashoffset: 0; opacity: 1; }
+      97.500%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .m2 { stroke-dasharray: 1; animation: m2 16.0s cubic-bezier(.5, .1, .3, 1) infinite; }
+    @keyframes ring {
+      0%, 9.375% { stroke-dashoffset: 1; opacity: 1; }
+      14.375%, 94.375% { stroke-dashoffset: 0; opacity: 1; }
+      97.500%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .ring { stroke-dasharray: 1; animation: ring 16.0s cubic-bezier(.5, .1, .3, 1) infinite; }
+    @keyframes u1 {
+      0%, 15.625% { stroke-dashoffset: 1; opacity: 1; }
+      18.438%, 94.375% { stroke-dashoffset: 0; opacity: 1; }
+      97.500%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .u1 { stroke-dasharray: 1; animation: u1 16.0s cubic-bezier(.5, .1, .3, 1) infinite; }
+    @keyframes u2 {
+      0%, 19.375% { stroke-dashoffset: 1; opacity: 1; }
+      22.188%, 94.375% { stroke-dashoffset: 0; opacity: 1; }
+      97.500%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .u2 { stroke-dasharray: 1; animation: u2 16.0s cubic-bezier(.5, .1, .3, 1) infinite; }
+    @keyframes tick {
+      0%, 23.750% { stroke-dashoffset: 1; opacity: 1; }
+      25.625%, 94.375% { stroke-dashoffset: 0; opacity: 1; }
+      97.500%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .tick { stroke-dasharray: 1; animation: tick 16.0s cubic-bezier(.5, .1, .3, 1) infinite; }
+  </style>
+  <rect width="960" height="270" fill="#d9dddf"/>
+  
+  <g transform="translate(52 40) scale(.28)">
+    <path fill="#101315" d="M0 0h72v40h-72zM136 0h72v40h-72zM0 48h72v40h-72zM136 48h72v40h-72zM0 144h72v40h-72zM136 144h72v40h-72zM0 192h72v40h-72zM136 192h72v40h-72zM296 184V48H325.29V99.78H383.18V48H412.47V184H383.18V123.5H325.29V184ZM436.47 79.38H464.72V184H436.47ZM436.47 48H464.72V71.38H436.47ZM488.72 184V79.38H514.52V98.56H518.71Q519.75 93.33 522.63 88.71Q525.51 84.09 531.44 81.22Q537.36 78.34 547.3 78.34H552.88V103.79H545.21Q530.39 103.79 523.68 111.29Q516.96 118.79 516.96 133.78V184ZM611.62 186.62Q586.86 186.62 573.87 171.79Q560.88 156.97 560.88 131.52Q560.88 114.43 566.72 102.23Q572.56 90.02 583.81 83.39Q595.06 76.77 611.27 76.77Q634.64 76.77 647.1 90.89Q659.57 105.02 659.57 132.39V138.32H588.43Q589.3 151.57 595.32 159.15Q601.33 166.74 611.62 166.74Q619.82 166.74 624.78 161.86Q629.75 156.97 631.32 150.52H658.17Q656.61 160.11 651.2 168.31Q645.79 176.5 636.03 181.56Q626.27 186.62 611.62 186.62ZM588.43 120.53H632.02Q631.32 108.68 626.09 102.14Q620.86 95.6 611.1 95.6Q601.51 95.6 595.67 101.79Q589.83 107.98 588.43 120.53ZM675.57 48H736.77V66.4H720.45V165.6H736.77V184H675.57V165.6H691.89V66.4H675.57ZM813.28 186.44Q791.66 186.44 777.27 177.81Q762.88 169.18 755.83 153.31Q748.77 137.45 748.77 116Q748.77 94.38 755.83 78.6Q762.88 62.82 777.27 54.19Q791.66 45.56 813.28 45.56Q835.08 45.56 849.38 54.19Q863.68 62.82 870.74 78.6Q877.79 94.38 877.79 116Q877.79 137.45 870.74 153.31Q863.68 169.18 849.38 177.81Q847.75 178.79 846.02 179.66L868.27 208H834.87L817.87 186.34Q815.62 186.44 813.28 186.44ZM813.28 164.47Q830.89 164.47 839.17 151.83Q847.46 139.19 847.46 115.91Q847.46 92.64 839.17 80.08Q830.89 67.53 813.28 67.53Q795.67 67.53 787.39 80.08Q779.11 92.64 779.11 115.91Q779.11 139.19 787.39 151.83Q795.67 164.47 813.28 164.47Z"/>
+    <path class="cross" fill="#ffea1a" d="M32 96h208v40h-208z"/>
+  </g>
+  <g class="rise">
+    <text x="52" y="152" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="650" letter-spacing="-.4" fill="#101315">Find what gets your resume passed over,</text>
+    <text x="52" y="183" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="650" letter-spacing="-.4" fill="#101315">and fix it before you apply.</text>
+  </g>
+  <g class="tl0">
+    <clipPath id="tl0-clip"><rect x="51" y="218" width="630.0" height="25.6"/></clipPath>
+    <g clip-path="url(#tl0-clip)">
+      <text x="53" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#434a4e" xml:space="preserve">Recruiter match · a score against one job post</text>
+      <rect class="tl0-c" x="52" y="218" width="630.0" height="25.6" fill="#d9dddf"/>
+    </g>
+  </g>
+  <g class="tl1">
+    <clipPath id="tl1-clip"><rect x="51" y="218" width="630.0" height="25.6"/></clipPath>
+    <g clip-path="url(#tl1-clip)">
+      <text x="53" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#434a4e" xml:space="preserve">Diagnose · a mark for software, and one for a recruiter</text>
+      <rect class="tl1-c" x="52" y="218" width="630.0" height="25.6" fill="#d9dddf"/>
+    </g>
+  </g>
+  <g class="tl2">
+    <clipPath id="tl2-clip"><rect x="51" y="218" width="630.0" height="25.6"/></clipPath>
+    <g clip-path="url(#tl2-clip)">
+      <text x="53" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#434a4e" xml:space="preserve">Polish bullets · every bullet graded D to S, then rewritten</text>
+      <rect class="tl2-c" x="52" y="218" width="630.0" height="25.6" fill="#d9dddf"/>
+    </g>
+  </g>
+  <g class="tl3">
+    <clipPath id="tl3-clip"><rect x="51" y="218" width="630.0" height="25.6"/></clipPath>
+    <g clip-path="url(#tl3-clip)">
+      <text x="53" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#434a4e" xml:space="preserve">Interview prep · the hard questions, weak and strong answers</text>
+      <rect class="tl3-c" x="52" y="218" width="630.0" height="25.6" fill="#d9dddf"/>
+    </g>
+  </g>
+  <g class="tl4">
+    <clipPath id="tl4-clip"><rect x="51" y="218" width="630.0" height="25.6"/></clipPath>
+    <g clip-path="url(#tl4-clip)">
+      <text x="53" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#434a4e" xml:space="preserve">Outreach · a LinkedIn note, a cold email, a cover letter</text>
+      <rect class="tl4-c" x="52" y="218" width="630.0" height="25.6" fill="#d9dddf"/>
+    </g>
+  </g>
+  <g filter="url(#lift)">
+    <rect x="708" y="44" width="170" height="214" fill="#ffffff" transform="rotate(5 793 151)"/>
+    <rect x="696" y="40" width="170" height="214" fill="#ffffff" transform="rotate(-4 781 147)"/>
+    <g transform="rotate(-1.5 785 142)">
+      <rect x="700" y="35" width="170" height="214" fill="#ffea1a"/>
+      <rect x="716" y="54" width="70" height="9" fill="#101315"/>
+      <rect x="716" y="68" width="48" height="4" fill="#434a4e"/>
+      <rect x="716" y="90" width="34" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="102" width="128" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="112" width="112" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="132" width="40" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="144" width="120" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="154" width="96" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="174" width="30" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="186" width="126" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="196" width="104" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="216" width="44" height="4" fill="#434a4e" opacity=".75"/><rect x="716" y="228" width="92" height="4" fill="#434a4e" opacity=".75"/>
+    </g>
+  </g><g transform="rotate(-1.5 785 142)"><path class="m7" d="M818 56 L838 55 L824 86" pathLength="1" fill="none" stroke="#d41b12" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" /><path class="m2" d="M841 61 C846 50 862 52 858 64 C855 73 845 79 841 85 L862 84" pathLength="1" fill="none" stroke="#d41b12" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" /><path class="ring" d="M820.6 51.3C821.9 50.8 825.6 49.2 828.2 48.6C830.8 48.0 833.6 47.6 836.3 47.5C839.0 47.4 841.8 47.5 844.5 47.9C847.2 48.3 849.8 48.9 852.3 49.7C854.8 50.6 857.2 51.6 859.4 52.9C861.5 54.2 863.6 55.7 865.2 57.4C866.9 59.0 868.4 60.9 869.4 62.9C870.4 64.9 871.1 67.0 871.3 69.2C871.5 71.3 871.3 73.6 870.7 75.6C870.0 77.7 868.9 79.9 867.5 81.7C866.0 83.6 864.1 85.3 862.0 86.8C859.9 88.3 857.5 89.5 854.9 90.5C852.4 91.5 849.6 92.2 846.9 92.6C844.1 93.1 841.2 93.2 838.4 93.1C835.6 93.1 832.8 92.7 830.1 92.1C827.4 91.6 824.8 90.8 822.4 89.7C819.9 88.7 817.6 87.4 815.5 85.9C813.5 84.4 811.6 82.7 810.2 80.9C808.7 79.0 807.5 76.9 806.8 74.8C806.0 72.7 805.7 70.4 805.8 68.2C805.9 66.0 806.5 63.8 807.5 61.7C808.5 59.6 810.0 57.5 811.8 55.8C813.5 54.0 815.7 52.4 818.1 51.1C820.4 49.8 823.1 48.7 825.8 47.9C828.5 47.1 831.5 46.6 834.3 46.4C837.2 46.1 841.5 46.4 843.0 46.5" pathLength="1" fill="none" stroke="#d41b12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><path class="u1" d="M715 122 C750 119 790 123 830 120" pathLength="1" fill="none" stroke="#d41b12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path class="u2" d="M715 206 C750 203 790 207 822 204" pathLength="1" fill="none" stroke="#d41b12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path class="tick" d="M826 224 C829 227 831 230 833 234 C837 224 842 218 849 213" pathLength="1" fill="none" stroke="#d41b12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

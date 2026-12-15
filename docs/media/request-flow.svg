@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" width="980" height="490" role="img" aria-label="Animated diagram: how HireIQ serves one Recruiter match, from the browser through Spring Security, the controller, AnalysisService and AiService to NVIDIA NIM, and back">
+  <style>
+    @keyframes run {
+      0.000% { transform: translateX(89.0px); }
+      10.417% { transform: translateX(89.0px); }
+      13.333% { transform: translateX(245.8px); }
+      23.750% { transform: translateX(245.8px); }
+      26.667% { transform: translateX(402.6px); }
+      35.417% { transform: translateX(402.6px); }
+      38.333% { transform: translateX(559.4px); }
+      47.917% { transform: translateX(559.4px); }
+      50.833% { transform: translateX(716.2px); }
+      60.417% { transform: translateX(716.2px); }
+      63.333% { transform: translateX(873.0px); }
+      70.833% { transform: translateX(873.0px); }
+      80.000% { transform: translateX(89.0px); }
+      97.500% { transform: translateX(89.0px); }
+      98.750% { transform: translateX(89.0px); }
+      100.000% { transform: translateX(89.0px); }
+    }
+    .run { animation: run 24.0s ease-in-out infinite; }
+    @keyframes marked { 0%, 69.167% { stroke-dashoffset: 1; } 71.667%, 97.500% { stroke-dashoffset: 0; } 98.333%, 100% { stroke-dashoffset: 1; } }
+    .marked { stroke-dasharray: 1; animation: marked 24.0s linear infinite; }
+    @keyframes blink { 0%, 97.500% { opacity: 1; } 98.333%, 99.583% { opacity: 0; } 100% { opacity: 1; } }
+    .blink { animation: blink 24.0s linear infinite; }
+    @keyframes n0 { 0% { stroke: #c8ced1; stroke-width: 1.5px; } 0.000% { stroke: #c8ced1; stroke-width: 1.5px; } 0.833%, 11.250% { stroke: #101315; stroke-width: 3px; } 12.083% { stroke: #c8ced1; stroke-width: 1.5px; } 72.042% { stroke: #c8ced1; stroke-width: 1.5px; } 72.917%, 97.083% { stroke: #101315; stroke-width: 3px; } 97.917% { stroke: #c8ced1; stroke-width: 1.5px; } 100% { stroke: #c8ced1; stroke-width: 1.5px; } }
+    .n0 { animation: n0 24.0s linear infinite; }
+    @keyframes n1 { 0% { stroke: #c8ced1; stroke-width: 1.5px; } 12.042% { stroke: #c8ced1; stroke-width: 1.5px; } 12.917%, 24.583% { stroke: #101315; stroke-width: 3px; } 25.417% { stroke: #c8ced1; stroke-width: 1.5px; } 100% { stroke: #c8ced1; stroke-width: 1.5px; } }
+    .n1 { animation: n1 24.0s linear infinite; }
+    @keyframes n2 { 0% { stroke: #c8ced1; stroke-width: 1.5px; } 25.375% { stroke: #c8ced1; stroke-width: 1.5px; } 26.250%, 36.250% { stroke: #101315; stroke-width: 3px; } 37.083% { stroke: #c8ced1; stroke-width: 1.5px; } 100% { stroke: #c8ced1; stroke-width: 1.5px; } }
+    .n2 { animation: n2 24.0s linear infinite; }
+    @keyframes n3 { 0% { stroke: #c8ced1; stroke-width: 1.5px; } 37.042% { stroke: #c8ced1; stroke-width: 1.5px; } 37.917%, 48.750% { stroke: #101315; stroke-width: 3px; } 49.583% { stroke: #c8ced1; stroke-width: 1.5px; } 100% { stroke: #c8ced1; stroke-width: 1.5px; } }
+    .n3 { animation: n3 24.0s linear infinite; }
+    @keyframes n4 { 0% { stroke: #c8ced1; stroke-width: 1.5px; } 49.542% { stroke: #c8ced1; stroke-width: 1.5px; } 50.417%, 61.250% { stroke: #101315; stroke-width: 3px; } 62.083% { stroke: #c8ced1; stroke-width: 1.5px; } 100% { stroke: #c8ced1; stroke-width: 1.5px; } }
+    .n4 { animation: n4 24.0s linear infinite; }
+    @keyframes n5 { 0% { stroke: #c8ced1; stroke-width: 1.5px; } 62.042% { stroke: #c8ced1; stroke-width: 1.5px; } 62.917%, 71.250% { stroke: #101315; stroke-width: 3px; } 72.083% { stroke: #c8ced1; stroke-width: 1.5px; } 100% { stroke: #c8ced1; stroke-width: 1.5px; } }
+    .n5 { animation: n5 24.0s linear infinite; }
+    @keyframes save { 0%, 85.833% { opacity: .28; } 87.500%, 97.500% { opacity: 1; } 99.167%, 100% { opacity: .28; } }
+    .save { animation: save 24.0s linear infinite; }
+    @keyframes s0l0-show { 0%, 0.583% { opacity: 0; } 0.625%, 11.458% { opacity: 1; } 12.917%, 100% { opacity: 0; } }
+    @keyframes s0l0-wipe { 0%, 0.625% { transform: translateX(0px); } 4.575%, 100% { transform: translateX(259.3px); } }
+    .s0l0 { animation: s0l0-show 24.0s linear infinite; }
+    .s0l0-c { animation: s0l0-wipe 24.0s steps(27, end) infinite; }
+    @keyframes s0l1-show { 0%, 2.875% { opacity: 0; } 2.917%, 11.458% { opacity: 1; } 12.917%, 100% { opacity: 0; } }
+    @keyframes s0l1-wipe { 0%, 2.917% { transform: translateX(0px); } 10.000%, 100% { transform: translateX(567.6px); } }
+    .s0l1 { animation: s0l1-show 24.0s linear infinite; }
+    .s0l1-c { animation: s0l1-wipe 24.0s steps(66, end) infinite; }
+    @keyframes s1l0-show { 0%, 12.667% { opacity: 0; } 12.708%, 24.792% { opacity: 1; } 26.250%, 100% { opacity: 0; } }
+    @keyframes s1l0-wipe { 0%, 12.708% { transform: translateX(0px); } 16.758%, 100% { transform: translateX(268.7px); } }
+    .s1l0 { animation: s1l0-show 24.0s linear infinite; }
+    .s1l0-c { animation: s1l0-wipe 24.0s steps(28, end) infinite; }
+    @keyframes s1l1-show { 0%, 14.958% { opacity: 0; } 15.000%, 24.792% { opacity: 1; } 26.250%, 100% { opacity: 0; } }
+    @keyframes s1l1-wipe { 0%, 15.000% { transform: translateX(0px); } 22.083%, 100% { transform: translateX(661.6px); } }
+    .s1l1 { animation: s1l1-show 24.0s linear infinite; }
+    .s1l1-c { animation: s1l1-wipe 24.0s steps(77, end) infinite; }
+    @keyframes s1l2-show { 0%, 17.250% { opacity: 0; } 17.292%, 24.792% { opacity: 1; } 26.250%, 100% { opacity: 0; } }
+    @keyframes s1l2-wipe { 0%, 17.292% { transform: translateX(0px); } 23.242%, 100% { transform: translateX(405.4px); } }
+    .s1l2 { animation: s1l2-show 24.0s linear infinite; }
+    .s1l2-c { animation: s1l2-wipe 24.0s steps(47, end) infinite; }
+    @keyframes s2l0-show { 0%, 26.000% { opacity: 0; } 26.042%, 36.458% { opacity: 1; } 37.917%, 100% { opacity: 0; } }
+    @keyframes s2l0-wipe { 0%, 26.042% { transform: translateX(0px); } 30.592%, 100% { transform: translateX(316.0px); } }
+    .s2l0 { animation: s2l0-show 24.0s linear infinite; }
+    .s2l0-c { animation: s2l0-wipe 24.0s steps(33, end) infinite; }
+    @keyframes s2l1-show { 0%, 28.292% { opacity: 0; } 28.333%, 36.458% { opacity: 1; } 37.917%, 100% { opacity: 0; } }
+    @keyframes s2l1-wipe { 0%, 28.333% { transform: translateX(0px); } 34.983%, 100% { transform: translateX(465.2px); } }
+    .s2l1 { animation: s2l1-show 24.0s linear infinite; }
+    .s2l1-c { animation: s2l1-wipe 24.0s steps(54, end) infinite; }
+    @keyframes s3l0-show { 0%, 37.667% { opacity: 0; } 37.708%, 48.958% { opacity: 1; } 50.417%, 100% { opacity: 0; } }
+    @keyframes s3l0-wipe { 0%, 37.708% { transform: translateX(0px); } 42.558%, 100% { transform: translateX(344.4px); } }
+    .s3l0 { animation: s3l0-show 24.0s linear infinite; }
+    .s3l0-c { animation: s3l0-wipe 24.0s steps(36, end) infinite; }
+    @keyframes s3l1-show { 0%, 39.958% { opacity: 0; } 40.000%, 48.958% { opacity: 1; } 50.417%, 100% { opacity: 0; } }
+    @keyframes s3l1-wipe { 0%, 40.000% { transform: translateX(0px); } 46.950%, 100% { transform: translateX(490.8px); } }
+    .s3l1 { animation: s3l1-show 24.0s linear infinite; }
+    .s3l1-c { animation: s3l1-wipe 24.0s steps(57, end) infinite; }
+    @keyframes s4l0-show { 0%, 50.167% { opacity: 0; } 50.208%, 61.458% { opacity: 1; } 62.917%, 100% { opacity: 0; } }
+    @keyframes s4l0-wipe { 0%, 50.208% { transform: translateX(0px); } 54.858%, 100% { transform: translateX(325.5px); } }
+    .s4l0 { animation: s4l0-show 24.0s linear infinite; }
+    .s4l0-c { animation: s4l0-wipe 24.0s steps(34, end) infinite; }
+    @keyframes s4l1-show { 0%, 52.458% { opacity: 0; } 52.500%, 61.458% { opacity: 1; } 62.917%, 100% { opacity: 0; } }
+    @keyframes s4l1-wipe { 0%, 52.500% { transform: translateX(0px); } 59.583%, 100% { transform: translateX(542.0px); } }
+    .s4l1 { animation: s4l1-show 24.0s linear infinite; }
+    .s4l1-c { animation: s4l1-wipe 24.0s steps(63, end) infinite; }
+    @keyframes s4l2-show { 0%, 54.750% { opacity: 0; } 54.792%, 61.458% { opacity: 1; } 62.917%, 100% { opacity: 0; } }
+    @keyframes s4l2-wipe { 0%, 54.792% { transform: translateX(0px); } 61.875%, 100% { transform: translateX(533.5px); } }
+    .s4l2 { animation: s4l2-show 24.0s linear infinite; }
+    .s4l2-c { animation: s4l2-wipe 24.0s steps(62, end) infinite; }
+    @keyframes s5l0-show { 0%, 62.667% { opacity: 0; } 62.708%, 71.458% { opacity: 1; } 72.917%, 100% { opacity: 0; } }
+    @keyframes s5l0-wipe { 0%, 62.708% { transform: translateX(0px); } 66.758%, 100% { transform: translateX(268.7px); } }
+    .s5l0 { animation: s5l0-show 24.0s linear infinite; }
+    .s5l0-c { animation: s5l0-wipe 24.0s steps(28, end) infinite; }
+    @keyframes s5l1-show { 0%, 64.958% { opacity: 0; } 65.000%, 71.458% { opacity: 1; } 72.917%, 100% { opacity: 0; } }
+    @keyframes s5l1-wipe { 0%, 65.000% { transform: translateX(0px); } 72.083%, 100% { transform: translateX(507.9px); } }
+    .s5l1 { animation: s5l1-show 24.0s linear infinite; }
+    .s5l1-c { animation: s5l1-wipe 24.0s steps(59, end) infinite; }
+    @keyframes s6l0-show { 0%, 72.667% { opacity: 0; } 72.708%, 97.292% { opacity: 1; } 98.750%, 100% { opacity: 0; } }
+    @keyframes s6l0-wipe { 0%, 72.708% { transform: translateX(0px); } 77.458%, 100% { transform: translateX(334.9px); } }
+    .s6l0 { animation: s6l0-show 24.0s linear infinite; }
+    .s6l0-c { animation: s6l0-wipe 24.0s steps(35, end) infinite; }
+    @keyframes s6l1-show { 0%, 74.958% { opacity: 0; } 75.000%, 97.292% { opacity: 1; } 98.750%, 100% { opacity: 0; } }
+    @keyframes s6l1-wipe { 0%, 75.000% { transform: translateX(0px); } 82.083%, 100% { transform: translateX(653.0px); } }
+    .s6l1 { animation: s6l1-show 24.0s linear infinite; }
+    .s6l1-c { animation: s6l1-wipe 24.0s steps(76, end) infinite; }
+    @keyframes s6l2-show { 0%, 77.250% { opacity: 0; } 77.292%, 97.292% { opacity: 1; } 98.750%, 100% { opacity: 0; } }
+    @keyframes s6l2-wipe { 0%, 77.292% { transform: translateX(0px); } 84.375%, 100% { transform: translateX(627.4px); } }
+    .s6l2 { animation: s6l2-show 24.0s linear infinite; }
+    .s6l2-c { animation: s6l2-wipe 24.0s steps(73, end) infinite; }
+    @keyframes prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .prog { transform-origin: 30px 0; animation: prog 24.0s linear infinite; }
+  </style>
+  <rect width="980" height="490" fill="#d9dddf"/>
+  <text x="30" y="52" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="750" letter-spacing="-.4" fill="#101315">How one run is served</text>
+  <text x="30" y="76" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" fill="#434a4e">React 19 in the browser · Spring Boot 3.3 on Java 17 · NVIDIA NIM for the AI</text>
+  <line x1="166.0" y1="166.0" x2="186.8" y2="166.0" stroke="#7a8388" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M179.8,162.0 L185.8,166.0 L179.8,170.0" fill="none" stroke="#7a8388" stroke-width="1.5"/><line x1="322.8" y1="166.0" x2="343.6" y2="166.0" stroke="#7a8388" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M336.6,162.0 L342.6,166.0 L336.6,170.0" fill="none" stroke="#7a8388" stroke-width="1.5"/><line x1="479.6" y1="166.0" x2="500.4" y2="166.0" stroke="#7a8388" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M493.4,162.0 L499.4,166.0 L493.4,170.0" fill="none" stroke="#7a8388" stroke-width="1.5"/><line x1="636.4" y1="166.0" x2="657.2" y2="166.0" stroke="#7a8388" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M650.2,162.0 L656.2,166.0 L650.2,170.0" fill="none" stroke="#7a8388" stroke-width="1.5"/><line x1="793.2" y1="166.0" x2="814.0" y2="166.0" stroke="#7a8388" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M807.0,162.0 L813.0,166.0 L807.0,170.0" fill="none" stroke="#7a8388" stroke-width="1.5"/>
+  <rect x="30.0" y="124" width="136" height="84" fill="#ffffff" stroke="#c8ced1" class="n0"/>
+  <text x="98.0" y="162" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#101315">Your browser</text>
+  <text x="98.0" y="184" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#434a4e">React page</text>
+  <rect x="186.8" y="124" width="136" height="84" fill="#ffffff" stroke="#c8ced1" class="n1"/>
+  <text x="254.8" y="162" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#101315">Spring Security</text>
+  <text x="254.8" y="184" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#434a4e">CORS, JWT filter</text>
+  <rect x="343.6" y="124" width="136" height="84" fill="#ffffff" stroke="#c8ced1" class="n2"/>
+  <text x="411.6" y="162" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#101315">Controller</text>
+  <text x="411.6" y="184" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#434a4e">/api/analysis/…</text>
+  <rect x="500.4" y="124" width="136" height="84" fill="#ffffff" stroke="#c8ced1" class="n3"/>
+  <text x="568.4" y="162" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#101315">AnalysisService</text>
+  <text x="568.4" y="184" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#434a4e">prompt and parsing</text>
+  <rect x="657.2" y="124" width="136" height="84" fill="#ffffff" stroke="#c8ced1" class="n4"/>
+  <text x="725.2" y="162" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#101315">AiService</text>
+  <text x="725.2" y="184" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#434a4e">chat completions</text>
+  <rect x="814.0" y="124" width="136" height="84" fill="#ffffff" stroke="#c8ced1" class="n5"/>
+  <text x="882.0" y="162" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#101315">NVIDIA NIM</text>
+  <text x="882.0" y="184" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#434a4e">Nemotron 3.5 Super</text>
+  <g class="save">
+    <line x1="98.0" y1="208" x2="98.0" y2="232" stroke="#101315" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="30" y="232" width="452" height="34" fill="#ffffff" stroke="#c8ced1"/>
+    <text x="44" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#101315" xml:space="preserve">Save this  →  POST /api/history/save  →  saved_tool_results</text>
+  </g><rect x="30" y="300" width="920" height="160" fill="#ffffff" stroke="#c8ced1"/><text x="52" y="332" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#434a4e">ONE RECRUITER MATCH, END TO END</text>
+  <g class="s0l0">
+    <clipPath id="s0l0-clip"><rect x="50" y="356.5" width="870.0" height="24.8"/></clipPath>
+    <g clip-path="url(#s0l0-clip)">
+      <text x="52" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.5" font-weight="700" fill="#101315" xml:space="preserve">1  POST /api/analysis/match</text>
+      <rect class="s0l0-c" x="51" y="356.5" width="870.0" height="24.8" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s0l1">
+    <clipPath id="s0l1-clip"><rect x="50" y="388" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s0l1-clip)">
+      <text x="52" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   your resume and the job post, with your JWT if you’re signed in</text>
+      <rect class="s0l1-c" x="51" y="388" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s1l0">
+    <clipPath id="s1l0-clip"><rect x="50" y="356.5" width="870.0" height="24.8"/></clipPath>
+    <g clip-path="url(#s1l0-clip)">
+      <text x="52" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.5" font-weight="700" fill="#101315" xml:space="preserve">2  Spring Security checks it</text>
+      <rect class="s1l0-c" x="51" y="356.5" width="870.0" height="24.8" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s1l1">
+    <clipPath id="s1l1-clip"><rect x="50" y="388" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s1l1-clip)">
+      <text x="52" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   CORS lets in only the addresses in CORS_ORIGINS; the JWT says who you are.</text>
+      <rect class="s1l1-c" x="51" y="388" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s1l2">
+    <clipPath id="s1l2-clip"><rect x="50" y="418" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s1l2-clip)">
+      <text x="52" y="432" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   Saving, resumes and history need a valid one</text>
+      <rect class="s1l2-c" x="51" y="418" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s2l0">
+    <clipPath id="s2l0-clip"><rect x="50" y="356.5" width="870.0" height="24.8"/></clipPath>
+    <g clip-path="url(#s2l0-clip)">
+      <text x="52" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.5" font-weight="700" fill="#101315" xml:space="preserve">3  The controller checks the body</text>
+      <rect class="s2l0-c" x="51" y="356.5" width="870.0" height="24.8" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s2l1">
+    <clipPath id="s2l1-clip"><rect x="50" y="388" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s2l1-clip)">
+      <text x="52" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   no resume or no job post: a 400, before any AI call</text>
+      <rect class="s2l1-c" x="51" y="388" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s3l0">
+    <clipPath id="s3l0-clip"><rect x="50" y="356.5" width="870.0" height="24.8"/></clipPath>
+    <g clip-path="url(#s3l0-clip)">
+      <text x="52" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.5" font-weight="700" fill="#101315" xml:space="preserve">4  AnalysisService writes the prompt</text>
+      <rect class="s3l0-c" x="51" y="356.5" width="870.0" height="24.8" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s3l1">
+    <clipPath id="s3l1-clip"><rect x="50" y="388" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s3l1-clip)">
+      <text x="52" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   this tool’s instructions, then your resume and the job</text>
+      <rect class="s3l1-c" x="51" y="388" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s4l0">
+    <clipPath id="s4l0-clip"><rect x="50" y="356.5" width="870.0" height="24.8"/></clipPath>
+    <g clip-path="url(#s4l0-clip)">
+      <text x="52" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.5" font-weight="700" fill="#101315" xml:space="preserve">5  AiService sends it to the model</text>
+      <rect class="s4l0-c" x="51" y="356.5" width="870.0" height="24.8" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s4l1">
+    <clipPath id="s4l1-clip"><rect x="50" y="388" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s4l1-clip)">
+      <text x="52" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   POST {AI_BASE_URL}/chat/completions with today’s date added,</text>
+      <rect class="s4l1-c" x="51" y="388" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s4l2">
+    <clipPath id="s4l2-clip"><rect x="50" y="418" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s4l2-clip)">
+      <text x="52" y="432" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   up to 8,192 tokens, thinking off (AI_REASONING_EFFORT=none)</text>
+      <rect class="s4l2-c" x="51" y="418" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s5l0">
+    <clipPath id="s5l0-clip"><rect x="50" y="356.5" width="870.0" height="24.8"/></clipPath>
+    <g clip-path="url(#s5l0-clip)">
+      <text x="52" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.5" font-weight="700" fill="#101315" xml:space="preserve">6  The model answers in JSON</text>
+      <rect class="s5l0-c" x="51" y="356.5" width="870.0" height="24.8" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s5l1">
+    <clipPath id="s5l1-clip"><rect x="50" y="388" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s5l1-clip)">
+      <text x="52" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   any service with an OpenAI-style /chat/completions works</text>
+      <rect class="s5l1-c" x="51" y="388" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s6l0">
+    <clipPath id="s6l0-clip"><rect x="50" y="356.5" width="870.0" height="24.8"/></clipPath>
+    <g clip-path="url(#s6l0-clip)">
+      <text x="52" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.5" font-weight="700" fill="#101315" xml:space="preserve">7  The answer is read and goes back</text>
+      <rect class="s6l0-c" x="51" y="356.5" width="870.0" height="24.8" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s6l1">
+    <clipPath id="s6l1-clip"><rect x="50" y="388" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s6l1-clip)">
+      <text x="52" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   &lt;think&gt; tags and code fences are dropped and the JSON becomes the result.</text>
+      <rect class="s6l1-c" x="51" y="388" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g>
+  <g class="s6l2">
+    <clipPath id="s6l2-clip"><rect x="50" y="418" width="870.0" height="22.4"/></clipPath>
+    <g clip-path="url(#s6l2-clip)">
+      <text x="52" y="432" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#434a4e" xml:space="preserve">   If it can’t be read, the page shows why. Save this keeps it in History</text>
+      <rect class="s6l2-c" x="51" y="418" width="870.0" height="22.4" fill="#ffffff"/>
+    </g>
+  </g><rect x="30" y="472" width="920" height="3" fill="#b4bcc0"/><rect class="prog" x="30" y="472" width="920" height="3" fill="#101315"/>
+  
+  <g class="run"><g class="blink">
+    <rect x="0" y="90" width="18" height="24" fill="#ffea1a" stroke="#101315" stroke-width="1"/>
+    <rect x="3.5" y="95" width="8" height="2" fill="#101315"/>
+    <rect x="3.5" y="100" width="11" height="1.5" fill="#434a4e"/>
+    <rect x="3.5" y="104" width="9" height="1.5" fill="#434a4e"/>
+    <path class="marked" d="M3.4 93.4C3.9 93.2 5.6 92.2 6.7 91.9C7.9 91.7 9.1 91.6 10.3 91.8C11.4 92.0 12.6 92.4 13.7 93.1C14.7 93.7 15.7 94.5 16.5 95.5C17.3 96.5 18.0 97.7 18.4 99.0C18.8 100.3 19.0 101.8 18.9 103.1C18.8 104.5 18.4 106.0 17.8 107.2C17.2 108.4 16.3 109.5 15.3 110.3C14.4 111.2 13.2 111.8 12.0 112.2C10.8 112.5 9.5 112.6 8.3 112.5C7.1 112.4 5.9 112.1 4.8 111.5C3.7 111.0 2.6 110.2 1.8 109.2C0.9 108.3 0.1 107.1 -0.4 105.8C-0.9 104.5 -1.2 103.0 -1.2 101.6C-1.2 100.2 -0.9 98.7 -0.4 97.4C0.2 96.1 1.0 94.9 1.9 93.9C2.9 93.0 4.1 92.2 5.3 91.8C6.4 91.3 8.4 91.2 9.0 91.1" pathLength="1" fill="none" stroke="#d41b12" stroke-width="2" stroke-linecap="round"/>
+  </g></g>
+</svg>

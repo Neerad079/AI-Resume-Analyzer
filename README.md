@@ -1,213 +1,309 @@
-# HireIQ — AI-Powered Job Assistant
+<div align="center">
 
-> **Turn resumes into interview offers.** Analyze resumes against job descriptions, stress-test your interview defense, rewrite bullets with quantified impact, and generate targeted outreach in seconds.
+<img src="docs/media/banner.svg" alt="HireIQ. Find what gets your resume passed over, and fix it before you apply." width="100%">
 
-Built for the **RazorPay AI BuildAthon — August 2026** by **Neerad S Ramesh**.
+HireIQ reads your resume the way hiring software and a recruiter would, then helps you fix it.<br>
+Five tools, made for computer science students and early-career developers.
 
+[![CI](https://github.com/Neerad079/AI-Resume-Analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/Neerad079/AI-Resume-Analyzer/actions/workflows/ci.yml)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![three.js](https://img.shields.io/badge/three.js-r187-101315?style=flat-square&logo=threedotjs&logoColor=white)
+![Spring Boot 3.3](https://img.shields.io/badge/Spring_Boot-3.3-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![Java 17](https://img.shields.io/badge/Java-17-007396?style=flat-square&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Claude AI](https://img.shields.io/badge/Claude_AI-Anthropic-D97706?style=flat-square&logo=anthropic&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?style=flat-square&logo=docker&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+![Postgres on Neon](https://img.shields.io/badge/Postgres-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![NVIDIA NIM](https://img.shields.io/badge/AI-NVIDIA_NIM-76B900?style=flat-square&logo=nvidia&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![MIT license](https://img.shields.io/badge/License-MIT-101315?style=flat-square)
 
----
+<img src="docs/media/hero.gif" alt="The landing page: 240 resumes drop into a pile, and the yellow one, yours, slides out when the pointer reaches for Check my resume" width="100%">
 
-## 🚀 Key Features
+**[Try it](https://hireiq.neerad.tech)** · [See it working](#see-it-working) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Reference](#reference)
 
-- **Hiring Manager Interrogation Brief** — AI-generated technical & behavioral defense Q&A with weak vs. strong answer benchmarks.
-- **Recruiter Fit & Risk Analysis** — Real-time candidate evaluation (0–10 score), risk alerts, and Fortress Strengths tags.
-- **Quantified Bullet Rewriter** — Converts generic experience bullets into metric-quantified impact statements (% growth, $ saved, data volumes).
-- **Keyword Injection Map** — Pinpoints ATS skill gaps and maps exact phrases to inject into your resume.
-- **Multi-Channel Outreach Generator** — Drafts LinkedIn DMs (≤300 chars), cold emails, and cover letter blurbs in seconds.
-- **Application History Tracking** — Save, review, and manage past resume analyses with full CRUD history.
+</div>
 
----
+## See it working
 
-## 📸 Feature Results & Walkthrough
+### Recruiter match
 
-### 1. 🎯 Hiring Manager Stress Test & Interrogation Brief
-HireIQ goes beyond passive ATS scanning by simulating a rigorous hiring manager review. It evaluates your profile with a **Confidence to Hire (0–10)** rating, pinpoints credibility threats, and builds a custom **Interrogation Brief** with weak vs. strong answer benchmarks so you can defend your experience during technical deep-dives.
+Paste a job post. You get a score out of 100, a verdict, what to fix before you send it, and the skills the post asks for that your page leaves out.
 
-![Hiring Manager Stress Test & Confidence Score](./screenshots/01-hiring-manager-stress-test.png)
+<img src="docs/media/match.gif" alt="Recruiter match: the job post is filled in, Check the match is pressed, the pen reads down the resume, then the result lands with 72 ringed in red and the fixes listed" width="100%">
 
-*Technical depth drills & behavioral interview defense coaching:*
+### Diagnose
 
-![Interview Defense Coaching & Depth Drill](./screenshots/02-interrogation-depth-drill.png)
+No job post needed. One mark for how software reads the page and one for how a recruiter would, a fix beside each problem, and your weakest lines rewritten.
 
----
+<img src="docs/media/diagnose.gif" alt="Diagnose: marks of 7 and 4 out of 10, the problems to fix first, and three weak lines rewritten with yellow gaps for real numbers" width="100%">
 
-### 2. 📊 Recruiter Fit Score & Comprehensive Diagnostics
-Get immediate visibility into your candidate profile with real-time match scoring, prioritized **"Must Fix Before Applying"** alerts, verified **"Strongest Assets"**, and actionable cover letter pointers.
+### Polish bullets
 
-![ATS Match Score & Diagnostic Cards](./screenshots/06-ats-resume-score-overview.png)
+Every bullet graded from D to S, then rewritten. A yellow gap marks where your real number goes, because only you know it.
 
-*Detailed keyword gap analysis, polish rounds, and prioritized step-by-step action plans:*
+<img src="docs/media/polish.gif" alt="Polish bullets: an overall grade of C ringed in red, then each bullet with its own grade, the problem, and a rewrite with yellow gaps" width="100%">
 
-![Keyword Gap Analysis & Prioritized Action Plan](./screenshots/07-keyword-gap-and-action-plan.png)
+### Interview prep
 
----
+A doubtful interviewer with your resume and the job post in front of them: the questions your page invites, why they get asked, and a weak and a strong answer to each.
 
-### 3. ✍️ Impact-Driven Resume Bullet Rewriter
-Transform generic task descriptions into metric-quantified impact statements. HireIQ identifies vague phrasing, explains the structural issue, and automatically generates high-impact bullet variations ready to copy into your resume.
+<img src="docs/media/interview.gif" alt="Interview prep: confidence in hiring you, 6 out of 10, medium risk, then the questions to expect with a weak and a strong answer" width="100%">
 
-![Top 3 Highest-Impact Bullet Rewrites](./screenshots/08-top-impact-bullet-rewrites.png)
+### Outreach
 
-*Detailed line-by-line issue analysis and quantified rewrite options:*
+A LinkedIn note counted against LinkedIn's 300-character limit, a cold email and a cover letter paragraph, written for one job from what's on your resume.
 
-![Resume Bullet Rewriter with Metric Injection](./screenshots/03-quantified-bullet-rewriter.png)
+<img src="docs/media/outreach.gif" alt="Outreach: a LinkedIn note, an email and a cover letter paragraph side by side, and the LinkedIn note being copied" width="100%">
 
-*Specialized rewrites for backend engineering, automation, and infrastructure projects:*
+### Your desk and history
 
-![Quantified Impact Rewriting for Systems Projects](./screenshots/04-quantified-bullet-rewriter-automation.png)
+Your resume with the last mark it got, the last result from every tool, what to fix first, and every result you saved, kept with the resume it read.
 
----
+<img src="docs/media/desk.gif" alt="The desk: the yellow resume ringed 72, the last mark from each tool, the fixes that matter most, then History and one saved result opening" width="100%">
 
-### 4. 🎯 Keyword Injection Map & Missing Skills
-Bridge ATS skill gaps before submitting your application. HireIQ generates a mapped list of missing JD keywords with one-click insertion guides.
+<sub>The GIFs use a made-up resume and sample results, the same sample as the landing page. A real run can take a minute, so the waits are cut short.</sub>
 
-![Keyword Injection Map & Missing Skills](./screenshots/09-keyword-injection-map.png)
+## How it works
 
----
+<img src="docs/media/request-flow.svg" alt="Animated diagram: one Recruiter match goes from the browser through Spring Security, the controller, AnalysisService and AiService to NVIDIA NIM, and the answer comes back to the page" width="100%">
 
-### 5. 📩 Personalized Multi-Channel Outreach Generator
-Instantly convert candidate strengths and job description context into recruiter-ready outreach, including character-counted LinkedIn DMs (≤300 chars), formal cold emails, and tailored cover letter blurbs.
+- **One prompt per tool.** `AnalysisService` writes each tool's prompt and reads the answer back into that tool's result. `AiService` only makes the call.
+- **Any OpenAI-style model.** The server posts to `{AI_BASE_URL}/chat/completions`, so NVIDIA NIM is a setting, not a dependency. Every prompt gets today's date, because the model's training ends before today.
+- **Thinking is off.** `AI_REASONING_EFFORT=none` is the default. Without it, about one long run in three spent all 8,192 tokens thinking and failed.
+- **Answers are cleaned before they're read.** `<think>` tags, code fences and stray text around the JSON are dropped first.
+- **Sign in with email or Google.** Passwords are hashed with BCrypt. Either way the server hands back a JWT that lasts 24 hours.
+- **A run keeps going when you change pages.** Runs live in `DeskProvider`, above the pages, so one tool can work while you read another.
 
-![Personalized Outreach Generator](./screenshots/05-personalized-outreach-generator.png)
+<img src="docs/media/run-states.svg" alt="Animated state diagram of one run in the browser: FORM, WORKING, RESULT and SAVED, or FAILED, with Cancel and Change it and run again going back to the form" width="100%">
 
----
+<img src="docs/media/where-it-runs.svg" alt="Animated diagram of where HireIQ runs: the site on Vercel, the server on Render, the database on Neon Postgres, the AI on NVIDIA NIM, and Google for sign-in" width="100%">
 
-## 🏗️ Tech Stack
+<details>
+<summary><b>What each tool needs, and the rules the pages keep</b></summary>
 
-| Layer | Technology |
-|-------|-----------|
-| **Backend** | Spring Boot 3.3, Java 17 |
-| **AI Integration** | NVIDIA NIM (Nemotron 3 Super) / Anthropic Claude API |
-| **Database** | MySQL 8.0 (Docker container) |
-| **Security** | Spring Security + Google OAuth 2.0 + JWT |
-| **Frontend** | React 19 + Vite |
-| **Containerization** | Docker + Docker Compose |
+| Tool | Reads | Must have | Route |
+|---|---|---|---|
+| Recruiter match | resume, job title, company, job post | resume, job post | `POST /api/analysis/match` |
+| Diagnose | resume, target role | resume | `POST /api/analysis/diagnose` |
+| Polish bullets | resume, job post | resume | `POST /api/analysis/rewrite/bullets` |
+| Interview prep | resume, company, job post | resume, job post | `POST /api/analysis/interview-prep` |
+| Outreach | resume, job title, company, job post | resume, job title, company | `POST /api/outreach/generate` |
 
----
+- The job you type is shared by every tool, so you fill it in once.
+- A saved result is filed under the resume it read. Text you pasted becomes one of your resumes.
+- Yellow only ever means yours: your resume, or words taken from it.
+- Red pen only means HireIQ marked it: scores, grades, short notes and errors.
+- Everything else is ink on white paper over a grey desk.
+- With reduced motion on, nothing moves, and the 3D pile on the landing page becomes still pictures.
+- The logo and how to use it: [design/logo/GUIDE.md](design/logo/GUIDE.md).
 
-## 📁 Project Structure
+</details>
 
-```
-AI Job Assistant/
-├── backend/                    # Spring Boot REST API
-│   ├── pom.xml
-│   ├── Dockerfile
-│   └── src/main/java/com/hireiq/
-│       ├── HireIqApplication.java
-│       ├── config/             # OAuth 2.0, JWT, Security, CORS
-│       ├── controller/         # REST endpoints
-│       ├── dto/                # Request/Response DTOs
-│       ├── exception/          # Global error handling
-│       ├── model/              # JPA entities
-│       ├── repository/         # Data access
-│       └── service/            # Business logic + AI
-├── frontend/                   # React SPA
-│   ├── src/
-│   │   ├── api.js              # Axios client
-│   │   ├── context/            # Auth state management
-│   │   ├── components/         # Navbar, ProtectedRoute
-│   │   └── pages/              # Dashboard, Analyze, Outreach, History
-│   └── index.html
-├── screenshots/                # Visual feature walkthrough (9 images)
-├── docker-compose.yml
-└── README.md
-```
+## Quick start
 
----
+You need Docker, an NVIDIA NIM API key from [build.nvidia.com](https://build.nvidia.com), and a Google OAuth client for Google sign-in.
 
-## 🛠️ Setup & Run
+1. Copy the settings and fill them in. Give `MYSQL_PASSWORD` the same value as `MYSQL_ROOT_PASSWORD`, because the server signs in to MySQL as root.
 
-### Prerequisites
-- **Java 17+**
-- **Node.js 18+**
-- **Docker & Docker Compose** (for running MySQL 8.0)
-- **NVIDIA NIM API Key** (free — see below) or Anthropic API Key
+   ```bash
+   cp .env.example .env
+   ```
 
-### 🔑 Getting a Free NVIDIA NIM API Key
+2. Build and start the database, the server and the site:
 
-HireIQ uses **NVIDIA Nemotron 3 Super** via the NVIDIA NIM platform. You can get a free API key in under 2 minutes:
+   ```bash
+   docker compose up
+   ```
 
-1. Go to [build.nvidia.com](https://build.nvidia.com)
-2. Click **"Sign In / Sign Up"** and create a free NVIDIA account (or sign in with Google/GitHub)
-3. Once logged in, navigate to any NIM model page (e.g., search for **Nemotron 3 Super**)
-4. Click **"Get API Key"** in the top-right corner
-5. Generate a new key and copy it — this is your `NVIDIA_API_KEY`
+3. Open http://localhost:5173. The server is on http://localhost:8080 and MySQL on port 3308.
 
-> **💡 Tip:** NVIDIA NIM provides **1,000 free API credits** on sign-up — no credit card required. This is more than enough for testing and development.
+To test, run `./mvnw test` in `backend/` (29 tests), then `npm run lint` and `npm run build` in `frontend/`. GitHub Actions runs the same on every push to `main`.
 
-### 1. Start Database
+<details>
+<summary><b>Run the server and the site without Docker</b></summary>
+
+MySQL still runs in Docker. The server reads `.env` from the repo root.
+
 ```bash
 docker compose up mysql -d
+cd backend && ./mvnw spring-boot:run
+cd frontend && npm install && npm run dev
 ```
 
-### 2. Start Backend
+</details>
+
+## Reference
+
+<details>
+<summary><b>Configuration</b></summary>
+
+Set these in `.env`, starting from [.env.example](.env.example). On Render, [render.yaml](render.yaml) asks for them.
+
+| Variable | What it does | Default |
+|---|---|---|
+| `AI_API_KEY` | Key for the AI service | none |
+| `AI_BASE_URL` | Any OpenAI-style API | `https://integrate.api.nvidia.com/v1` |
+| `AI_MODEL` | The model | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| `AI_REASONING_EFFORT` | `none`, `low`, `medium` or `high`. Blank leaves it out | `none` |
+| `AI_PROVIDER` | A name for the logs | `nvidia` |
+| `JWT_SECRET` | Signs logins. At least 256 bits | none |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in. The server won't start if they're empty | none |
+| `FRONTEND_URL` | Where Google sign-in sends you back to | none |
+| `CORS_ORIGINS` | Sites allowed to call the server, comma-separated | `http://localhost:5173,http://localhost:3000` |
+| `DATABASE_URL` | A `postgresql://` or `mysql://` URL, such as Neon's pooled one | none |
+| `SPRING_DATASOURCE_URL` | A JDBC URL. Wins over `DATABASE_URL` | MySQL on `localhost:3308` |
+| `MYSQL_USER`, `MYSQL_PASSWORD` | The server's MySQL login | `root`, `root` |
+| `MYSQL_ROOT_PASSWORD` | The password Docker gives MySQL | none |
+| `DB_POOL_SIZE` | Database connections | `5` |
+| `PORT` | The server's port | `8080` |
+| `VITE_API_URL` | The server's address, read when the site is built | `http://localhost:8080/api` |
+| `SITE_URL` | The site's address for shared links, `robots.txt` and the sitemap. Vercel fills it in | none |
+
+</details>
+
+<details>
+<summary><b>API</b></summary>
+
+| Method | Route | Signed in | What it does |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | no | Makes an account and returns a JWT |
+| `POST` | `/api/auth/login` | no | Returns a JWT |
+| `POST` | `/api/auth/google` | no | Swaps a Google ID token for a JWT |
+| `GET` | `/oauth2/authorization/google` | no | Starts Google sign-in, which ends back on the site with a JWT |
+| `POST` | `/api/analysis/match` | no | Recruiter match |
+| `POST` | `/api/analysis/diagnose` | no | Diagnose |
+| `POST` | `/api/analysis/rewrite/bullets` | no | Polish bullets |
+| `POST` | `/api/analysis/interview-prep` | no | Interview prep |
+| `POST` | `/api/outreach/generate` | no | Outreach |
+| `GET`, `POST` | `/api/resumes` | yes | Lists your resumes, or adds one |
+| `PUT`, `DELETE` | `/api/resumes/{id}` | yes | Changes or deletes one |
+| `POST` | `/api/resumes/parse` | yes | Reads a PDF, DOCX or TXT and returns its text |
+| `POST` | `/api/resumes/upload` | yes | Reads a file and keeps it as a resume |
+| `GET` | `/api/history/profiles` | yes | Every resume with its saved results |
+| `GET`, `DELETE` | `/api/history/profiles/{resumeId}` | yes | One resume's results, or deletes the resume and its results |
+| `POST` | `/api/history/save` | yes | Saves a result |
+| `DELETE` | `/api/history/results/{resultId}` | yes | Deletes a saved result |
+| `GET`, `POST` | `/api/history` | yes | Results in the older format, from before they were kept by resume |
+| `DELETE` | `/api/history/{id}` | yes | Deletes one of those |
+| `GET` | `/api/health` | no | `{"status": "UP", ...}` |
+
+Send the JWT as `Authorization: Bearer <token>`. Without a valid one, the routes marked yes answer 401. Errors come back as `{"error": "..."}`, and a missing field as a 400 that names it.
+
 ```bash
-cd backend
-
-# Set environment variables (use your NVIDIA NIM key)
-export NVIDIA_API_KEY=nvapi-your-key-here
-export MYSQL_PASSWORD=root
-
-# Build & run Spring Boot API
-./mvnw spring-boot:run
+curl -X POST http://localhost:8080/api/analysis/diagnose \
+  -H "Content-Type: application/json" \
+  -d '{"resumeText": "Asha Menon\nData Analyst Intern, Northwind Retail\n...", "targetRole": "Data Analyst"}'
 ```
-> Backend API starts at `http://localhost:8080`
 
-### 3. Start Frontend
-```bash
-cd frontend
-
-npm install
-npm run dev
+```json
+{
+  "atsScore": 7,
+  "recruiterScore": 4,
+  "hirabilitySignal": "Moderate",
+  "criticalIssues": ["Phone icon is read as text → Fix: delete the icon and keep the number"],
+  "keywordGaps": [{ "keyword": "A/B testing", "status": "Missing" }],
+  "topRewrites": [{ "original": "...", "rewritten": "Cut weekly sales reporting from [X hours] to [Y minutes]..." }]
+}
 ```
-> Frontend client starts at `http://localhost:5173`
 
----
+</details>
 
-## 🔑 Environment Variables
+<details>
+<summary><b>Database</b></summary>
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `NVIDIA_API_KEY` / `CLAUDE_API_KEY` | *(required)* | AI Provider API Key |
-| `MYSQL_HOST` | `localhost` | MySQL database host |
-| `MYSQL_PORT` | `3306` | MySQL database port |
-| `MYSQL_DB` | `hireiq` | Database name |
-| `MYSQL_USER` | `root` | MySQL username |
-| `MYSQL_PASSWORD` | `root` | MySQL password |
-| `JWT_SECRET` | *(required — set strong random string)* | JWT signing secret |
-| `GOOGLE_CLIENT_ID` | *(required for OAuth)* | Google OAuth 2.0 Client ID |
-| `GOOGLE_CLIENT_SECRET` | *(required for OAuth)* | Google OAuth 2.0 Client Secret |
+Hibernate makes and updates the tables on start. It's Postgres on Neon when live and MySQL locally.
 
----
+```mermaid
+erDiagram
+    users ||--o{ resumes : has
+    resumes ||--o{ saved_tool_results : "results of"
+    users ||--o{ saved_tool_results : saved
+    users ||--o{ analysis_history : "older results"
+    users {
+        bigint id PK
+        varchar full_name
+        varchar email UK
+        varchar password "BCrypt hash"
+        timestamp created_at
+        timestamp updated_at
+    }
+    resumes {
+        bigint id PK
+        bigint user_id FK
+        varchar title
+        text resume_text
+        boolean is_default
+        timestamp created_at
+        timestamp updated_at
+    }
+    saved_tool_results {
+        bigint id PK
+        bigint resume_id FK
+        bigint user_id FK
+        varchar tool_type "RECRUITER_MATCH, DIAGNOSER, POLISH_BULLETS, INTERVIEW_PREP or OUTREACH"
+        varchar job_title
+        varchar company_name
+        text job_description
+        int score
+        text result_data "the tool's answer, as JSON"
+        timestamp created_at
+        timestamp updated_at
+    }
+    analysis_history {
+        bigint id PK
+        bigint user_id FK
+        varchar job_title
+        int match_score
+        text resume_text
+        timestamp created_at
+    }
+```
 
-## 📡 API Endpoints
+`analysis_history` holds results from the older format and has a few more text columns than shown.
 
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| `POST` | `/api/auth/register` | ❌ | Create new user account |
-| `POST` | `/api/auth/login` | ❌ | Authenticate user & issue JWT |
-| `POST` | `/api/auth/google` | ❌ | Google OAuth 2.0 login & JWT issue |
-| `POST` | `/api/analysis/match` | ✅ | Analyze resume against job description |
-| `POST` | `/api/outreach/generate` | ✅ | Generate personalized outreach copy |
-| `GET` | `/api/history` | ✅ | Fetch user's saved analysis history |
-| `POST` | `/api/history` | ✅ | Save resume analysis result |
-| `DELETE` | `/api/history/{id}` | ✅ | Delete analysis entry |
+</details>
 
----
+<details>
+<summary><b>Code layout</b></summary>
 
-## 📜 License
+```
+backend/src/main/java/com/hireiq/
+  config/        security, JWT, Google sign-in, DATABASE_URL conversion
+  controller/    the REST routes
+  dto/           what each tool takes and gives back
+  service/       AnalysisService (prompts, reading answers), AiService (the model call),
+                 history, resumes and reading files
+  model/, repository/   JPA entities and Spring Data repositories
+frontend/src/
+  lib/tools.js            the five tools in one list
+  lib/requests.js         what each tool sends, and how a result is saved
+  lib/results.js          reads the AI's answers
+  components/ToolPage.jsx, components/results/   the tool pages and their results
+  context/DeskProvider.jsx   resumes, the job and the runs, shared by every page
+  pile/                   the 3D pile on the landing page
+  index.css               colours, buttons, fields and the pen
+design/logo/       the logo kit and its guide
+docker-compose.yml MySQL, the server and the site, for running it locally
+render.yaml, frontend/vercel.json, DEPLOY.md   deploying
+```
 
-This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
+</details>
 
----
+<details>
+<summary><b>Deploying</b></summary>
 
-## 👤 Author
+The full steps are in [DEPLOY.md](DEPLOY.md). In short:
 
-**Neerad S Ramesh**  
-B.Tech CSE · NIT Srinagar  
-[GitHub Profile](https://github.com/Neerad079)
+1. **Neon:** copy the pooled connection string.
+2. **Render:** New > Blueprint, then pick this repo. [render.yaml](render.yaml) asks for the values above and makes `JWT_SECRET` for you.
+3. **Google:** add `https://<your-service>.onrender.com/login/oauth2/code/google` as a redirect URI.
+4. **Vercel:** set the root directory to `frontend` and `VITE_API_URL` to `https://<your-service>.onrender.com/api`.
+
+After that, a push to `main` redeploys the site, and the server too when `backend/` or `render.yaml` changed.
+
+</details>
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+Made by **Neerad S Ramesh**, B.Tech CSE at NIT Srinagar. [GitHub](https://github.com/Neerad079)
