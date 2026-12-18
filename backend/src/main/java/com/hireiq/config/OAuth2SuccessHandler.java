@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
 
     private final UserRepository userRepository;
-    private final JwtService jwtService;
+    private final OAuthCodeStore oAuthCodeStore;
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @org.springframework.beans.factory.annotation.Value("${app.frontend-url:}")
@@ -49,21 +49,9 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
             name = email != null ? email.split("@")[0] : "Google User";
         }
 
-        log.info("Spring Security OAuth2 Success for email: {}", email);
-
         final String userEmail = email;
         final String userName = name;
-
-        User user = userRepository.findByEmailIgnoreCase(userEmail).orElseGet(() -> {
-            User newUser = User.builder()
-                    .email(userEmail)
-                    .fullName(userName)
-                    .password(passwordEncoder.encode(UUID.randomUUID().toString()))
-                    .build();
-            return userRepository.save(newUser);
-        });
-
-        String jwtToken = jwtService.generateToken(user);
+        boolean verified = isTrue(oAuth2User.getAttribute("email_verified")) || isTrue(oAuth2User.getAttribute("verified_email"));
 
         List<String> allowedList = Arrays.stream(allowedOriginsStr.split(","))
                 .map(String::trim)
@@ -104,15 +92,30 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
             }
         }
 
-        String targetUrl = String.format(
-                "%s/login?token=%s&email=%s&name=%s&userId=%s",
-                frontendBaseUrl,
-                URLEncoder.encode(jwtToken, StandardCharsets.UTF_8),
-                URLEncoder.encode(user.getEmail(), StandardCharsets.UTF_8),
-                URLEncoder.encode(user.getFullName(), StandardCharsets.UTF_8),
-                user.getId()
-        );
+        // Only an address Google has checked may sign in to (or claim) the account that uses it
+        if (userEmail == null || userEmail.isBlank() || !verified) {
+            log.warn("Google sign-in refused: no verified email");
+            getRedirectStrategy().sendRedirect(request, response, frontendBaseUrl + "/login?google=failed");
+            return;
+        }
+
+        User user = userRepository.findByEmailIgnoreCase(userEmail)
+                .map(existing -> GoogleAccountClaim.claim(existing, userRepository, passwordEncoder))
+                .orElseGet(() -> userRepository.save(User.builder()
+                        .email(userEmail)
+                        .fullName(userName)
+                        .password(passwordEncoder.encode(UUID.randomUUID().toString()))
+                        .googleLinked(true)
+                        .build()));
+
+        // A one-time code, not the login itself: see OAuthCodeStore
+        String code = oAuthCodeStore.issue(user.getId());
+        String targetUrl = frontendBaseUrl + "/login?code=" + URLEncoder.encode(code, StandardCharsets.UTF_8);
 
         getRedirectStrategy().sendRedirect(request, response, targetUrl);
+    }
+
+    private static boolean isTrue(Object value) {
+        return Boolean.TRUE.equals(value) || "true".equalsIgnoreCase(String.valueOf(value));
     }
 }

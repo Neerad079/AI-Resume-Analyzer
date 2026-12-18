@@ -31,6 +31,13 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String password;
 
+    // True once Google has vouched for this email. Until then, the password may have been set by
+    // anyone who typed this address into the sign-up form. Nullable so existing rows migrate.
+    private Boolean googleLinked;
+
+    // Logins issued before this moment stop working (see JwtService.isTokenValid)
+    private LocalDateTime credentialsChangedAt;
+
     @Column(updatable = false)
     private LocalDateTime createdAt;
 

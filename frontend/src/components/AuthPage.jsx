@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { getBackendBaseUrl } from '../api';
+import { GOOGLE_PENDING } from '../lib/google';
 import { useAuth } from '../context/AuthContext';
 import { useSlow, WAKING } from '../hooks/useSlow';
 import { explain } from '../lib/errors';
@@ -74,7 +75,7 @@ export default function AuthPage({ title, say, toolSay, news, swap, fields, subm
             <button type="submit" className="btn" id={submit.id} aria-disabled={busy || undefined}><span>{busy ? submit.busy : submit.label}</span></button>
             {slow && <p role="status">{WAKING}</p>}
             <p className="auth__or">or</p>
-            <a className="btn btn--plain" id="btn-google-login-spring" href={`${getBackendBaseUrl()}/oauth2/authorization/google`}>
+            <a className="btn btn--plain" id="btn-google-login-spring" href={`${getBackendBaseUrl()}/oauth2/authorization/google`} onClick={() => sessionStorage.setItem(GOOGLE_PENDING, '1')}>
               <span><GoogleMark />Continue with Google</span>
             </a>
           </form>

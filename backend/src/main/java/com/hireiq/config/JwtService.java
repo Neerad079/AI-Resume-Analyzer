@@ -1,5 +1,6 @@
 package com.hireiq.config;
 
+import com.hireiq.model.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -9,6 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -48,7 +50,16 @@ public class JwtService {
 
     public boolean isTokenValid(String token, UserDetails userDetails) {
         final String username = extractUsername(token);
-        return (username.equals(userDetails.getUsername())) && !isTokenExpired(token);
+        return (username.equals(userDetails.getUsername())) && !isTokenExpired(token) && !issuedBeforeCredentialsChanged(token, userDetails);
+    }
+
+    private boolean issuedBeforeCredentialsChanged(String token, UserDetails userDetails) {
+        if (!(userDetails instanceof User user) || user.getCredentialsChangedAt() == null) return false;
+        Date issuedAt = extractClaim(token, Claims::getIssuedAt);
+        if (issuedAt == null) return true;
+        // iat has whole seconds, so compare in whole seconds
+        long changed = user.getCredentialsChangedAt().atZone(ZoneId.systemDefault()).toEpochSecond();
+        return issuedAt.getTime() / 1000 < changed;
     }
 
     private boolean isTokenExpired(String token) {

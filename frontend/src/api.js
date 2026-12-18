@@ -47,6 +47,8 @@ export const authAPI = {
   // A wrong password answers 401, which the sign-in page explains itself
   login: (data) => api.post('/auth/login', data, { _skipSignOut: true }),
   googleLogin: (data) => api.post('/auth/google', data),
+  // Trades the one-time code the Google sign-in sends back for a login
+  exchange: (code) => api.post('/auth/exchange', { code }, { _skipSignOut: true }),
 };
 
 // The server answers with `isDefault`, but when saving it only reads `default`, so send both.

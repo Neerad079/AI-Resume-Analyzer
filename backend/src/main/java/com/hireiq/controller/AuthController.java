@@ -44,7 +44,17 @@ public class AuthController {
             AuthResponse response = authService.googleLogin(request);
             return ResponseEntity.ok(response);
         } catch (Exception e) {
-            return ResponseEntity.status(400).body(Map.of("error", "Google authentication failed: " + e.getMessage()));
+            return ResponseEntity.status(400).body(Map.of("error", "Google authentication failed"));
+        }
+    }
+
+    // The Google sign-in redirect brings back a one-time code; this trades it for a login
+    @PostMapping("/exchange")
+    public ResponseEntity<?> exchange(@RequestBody Map<String, String> body) {
+        try {
+            return ResponseEntity.ok(authService.exchangeCode(body.get("code")));
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(401).body(Map.of("error", "That Google sign-in has expired. Try again."));
         }
     }
 }

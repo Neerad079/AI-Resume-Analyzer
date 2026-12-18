@@ -1,6 +1,8 @@
 package com.hireiq.service;
 
+import com.hireiq.config.GoogleAccountClaim;
 import com.hireiq.config.GoogleIdTokenVerifier;
+import com.hireiq.config.OAuthCodeStore;
 import com.hireiq.config.JwtService;
 import com.hireiq.dto.AuthResponse;
 import com.hireiq.dto.GoogleAuthRequest;
@@ -24,6 +26,7 @@ public class AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
     private final GoogleIdTokenVerifier googleIdTokenVerifier;
+    private final OAuthCodeStore oAuthCodeStore;
 
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.existsByEmailIgnoreCase(request.getEmail())) {
@@ -86,15 +89,27 @@ public class AuthService {
         final String finalEmail = email;
         final String finalName = name;
 
-        User user = userRepository.findByEmailIgnoreCase(finalEmail).orElseGet(() -> {
-            User newUser = User.builder()
-                    .email(finalEmail)
-                    .fullName(finalName)
-                    .password(passwordEncoder.encode(java.util.UUID.randomUUID().toString()))
-                    .build();
-            return userRepository.save(newUser);
-        });
+        User user = userRepository.findByEmailIgnoreCase(finalEmail)
+                .map(existing -> GoogleAccountClaim.claim(existing, userRepository, passwordEncoder))
+                .orElseGet(() -> userRepository.save(User.builder()
+                        .email(finalEmail)
+                        .fullName(finalName)
+                        .password(passwordEncoder.encode(java.util.UUID.randomUUID().toString()))
+                        .googleLinked(true)
+                        .build()));
 
+        return respond(user);
+    }
+
+    /** Trades the one-time code from the Google sign-in redirect for a login. */
+    public AuthResponse exchangeCode(String code) {
+        User user = oAuthCodeStore.redeem(code)
+                .flatMap(userRepository::findById)
+                .orElseThrow(() -> new RuntimeException("Invalid or expired sign-in code"));
+        return respond(user);
+    }
+
+    private AuthResponse respond(User user) {
         String token = jwtService.generateToken(user);
 
         return AuthResponse.builder()
