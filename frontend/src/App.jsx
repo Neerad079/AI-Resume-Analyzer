@@ -7,6 +7,7 @@ import LandingPage from './pages/LandingPage';
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const SignedIn = lazy(() => import('./pages/SignedIn'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 
 // A new page starts at the top. Going back leaves the scrolling to the browser.
 function StartAtTop() {
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="*" element={<SignedIn />} />
           </Routes>
         </Suspense>

@@ -1,5 +1,7 @@
 package com.hireiq.repository;
 
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.Modifying;
 import com.hireiq.model.AnalysisHistory;
 import com.hireiq.model.User;
 import org.springframework.data.domain.Page;
@@ -13,4 +15,8 @@ public interface AnalysisHistoryRepository extends JpaRepository<AnalysisHistory
     Page<AnalysisHistory> findByUserOrderByCreatedAtDesc(User user, Pageable pageable);
 
     long countByUser(User user);
+
+    @Modifying
+    @Query("delete from AnalysisHistory a where a.user = :user")
+    void deleteAllOf(User user);
 }

@@ -131,6 +131,7 @@ export default function LandingPage() {
         <p>Sample resume and results. 240 is how many sheets are in the picture.</p>
         <nav aria-label="Footer">
           {user ? <Link to="/dashboard">My desk</Link> : <><Link to="/login">Log in</Link><Link to="/register">Create account</Link></>}
+          <Link to="/privacy">Privacy</Link>
           <a href="https://github.com/Neerad079/AI-Resume-Analyzer">Source on GitHub</a>
         </nav>
       </footer>

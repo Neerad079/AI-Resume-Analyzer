@@ -47,6 +47,8 @@ public class User implements UserDetails {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
+        // A login issued for an earlier, deleted account with this email must not open this one
+        if (credentialsChangedAt == null) credentialsChangedAt = createdAt.truncatedTo(java.time.temporal.ChronoUnit.SECONDS);
     }
 
     @PreUpdate

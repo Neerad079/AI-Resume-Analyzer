@@ -27,6 +27,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(controllers = HistoryController.class)
+@org.springframework.context.annotation.Import(com.hireiq.config.RateLimiter.class)
 @AutoConfigureMockMvc(addFilters = false) // focus on controller endpoints
 public class HistoryControllerTest {
 

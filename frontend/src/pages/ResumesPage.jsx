@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { historyAPI, resumeAPI } from '../api';
+import { Link } from 'react-router-dom';
+import { accountAPI, historyAPI, resumeAPI } from '../api';
 import Ask from '../components/Ask';
 import CopyButton from '../components/CopyButton';
 import Notice from '../components/Notice';
 import Page from '../components/Page';
 import ResumeEditor from '../components/ResumeEditor';
+import { useAuth } from '../context/AuthContext';
 import { useDesk } from '../context/desk';
 import { useSlow, WAKING } from '../hooks/useSlow';
 import { useTitle } from '../hooks/useTitle';
@@ -17,6 +19,8 @@ export default function ResumesPage() {
   const [editing, setEditing] = useState(null); // a resume, or 'new'
   const [deleting, setDeleting] = useState(null);
   const [problem, setProblem] = useState(null);
+  const [leaving, setLeaving] = useState(false);
+  const { user, logout } = useAuth();
   useTitle('Resumes');
   useEffect(() => { loadSaved(); }, [loadSaved]);
   const slow = useSlow(resumes.status === 'loading');
@@ -71,6 +75,17 @@ export default function ResumesPage() {
         </ul>
       </div>
 
+      <section className="account" aria-labelledby="account-h">
+        <h2 id="account-h">Your account</h2>
+        <p>Logged in as {user?.email}. <Link className="link" to="/privacy">What HireIQ keeps</Link></p>
+        <p><button type="button" className="link" id="delete-account-btn" onClick={() => setLeaving(true)}>Delete my account</button></p>
+      </section>
+
+      {leaving && (
+        <Ask title="Delete your account?" yes="Delete my account" doing={async () => { await accountAPI.delete(); logout(); window.location.replace('/'); }} onClose={() => setLeaving(false)}>
+          <p>Your account, your resumes and every saved result go for good. You can make a new account later, but none of this comes back.</p>
+        </Ask>
+      )}
       {editing && <ResumeEditor resume={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}
       {deleting && (
         <Ask title="Delete this resume?" doing={() => remove(deleting)} onClose={() => setDeleting(null)}>

@@ -101,9 +101,9 @@ public class AiService {
                     .retrieve()
                     .onStatus(status -> status.isError(), clientResponse ->
                             clientResponse.bodyToMono(String.class).flatMap(body -> {
-                                log.error("AI API error {}: {}", clientResponse.statusCode(), body);
+                                log.error("AI API error {}: {}", clientResponse.statusCode(), body.length() > 300 ? body.substring(0, 300) + "..." : body);
                                 return reactor.core.publisher.Mono.error(
-                                        new RuntimeException("AI service returned " + clientResponse.statusCode() + ": " + body));
+                                        new RuntimeException("AI service returned " + clientResponse.statusCode().value()));
                             })
                     )
                     .bodyToMono(String.class)
@@ -145,18 +145,21 @@ public class AiService {
                     return content;
                 }
 
-                log.error("AI response had no usable content (finish_reason={}): {}", finishReason, responseJson);
+                log.error("AI response had no usable content (finish_reason={}, {} chars)", finishReason, responseJson.length());
                 throw new RuntimeException("AI response was empty (finish_reason: " + finishReason + "). The prompt may have exceeded token limits.");
             }
 
-            throw new RuntimeException("AI service returned an unexpected response structure: " + responseJson);
+            log.error("AI service returned an unexpected response structure ({} chars)", responseJson == null ? 0 : responseJson.length());
+            throw new RuntimeException("AI service returned an unexpected response structure");
 
         } catch (RuntimeException e) {
             log.error("AI API call failed: {}", e.getMessage());
-            throw e;
+            // Ours already say what happened; a network library's say too much, so they're wrapped
+            if (e.getClass() == RuntimeException.class) throw e;
+            throw new RuntimeException("AI API call failed", e);
         } catch (Exception e) {
             log.error("AI API call failed: {}", e.getMessage());
-            throw new RuntimeException("AI API call failed: " + e.getMessage(), e);
+            throw new RuntimeException("AI API call failed", e);
         }
     }
 }

@@ -6,7 +6,7 @@ import { emailWrong } from '../lib/email';
 const FIELDS = [
   { name: 'fullName', id: 'register-name', label: 'Your name', type: 'text', autoComplete: 'name', maxLength: 100, wrong: (v) => (v.trim() ? '' : 'Add your name.') },
   { name: 'email', id: 'register-email', label: 'Email', type: 'email', autoComplete: 'email', wrong: emailWrong },
-  { name: 'password', id: 'register-password', label: 'Password', hint: 'At least 6 characters', type: 'password', autoComplete: 'new-password', maxLength: 100, wrong: (v) => (v.length >= 6 ? '' : 'Use at least 6 characters.') },
+  { name: 'password', id: 'register-password', label: 'Password', hint: 'At least 8 characters', type: 'password', autoComplete: 'new-password', maxLength: 100, wrong: (v) => (v.length >= 8 ? '' : 'Use at least 8 characters.') },
 ];
 
 export default function RegisterPage() {

@@ -251,7 +251,7 @@ public class AnalysisService {
                     .build();
 
         } catch (Exception e) {
-            log.error("Failed to parse Recruiter AI response: {}", aiResponse, e);
+            log.error("Failed to parse Recruiter AI response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
             throw new RuntimeException("Failed to parse Recruiter AI response", e);
         }
     }
@@ -279,7 +279,7 @@ public class AnalysisService {
             return mapper.readValue(jsonContent, DiagnoseResponse.class);
 
         } catch (Exception e) {
-            log.error("Failed to parse Diagnoser AI response: {}", aiResponse, e);
+            log.error("Failed to parse Diagnoser AI response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
             throw new RuntimeException("Failed to parse Diagnoser AI response", e);
         }
     }
@@ -304,7 +304,7 @@ public class AnalysisService {
                         : "");
 
         String aiResponse = aiService.chat(REWRITER_PROMPT, userMessage);
-        log.debug("Rewriter AI response (first 500 chars): {}", aiResponse == null ? "null" : aiResponse.substring(0, Math.min(500, aiResponse.length())));
+        log.debug("Rewriter AI response: {} chars", aiResponse == null ? 0 : aiResponse.length());
 
         try {
             String jsonContent = extractJson(aiResponse);
@@ -508,8 +508,10 @@ public class AnalysisService {
             return response;
 
         } catch (Exception e) {
-            log.error("Failed to parse Rewriter AI response: {}", aiResponse, e);
-            throw new RuntimeException("Failed to parse AI response: " + e.getMessage(), e);
+            log.error("Failed to parse Rewriter AI response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
+            // Our own "no bullets" message tells the person what to change, so it goes through; a parser's doesn't
+            if (e instanceof IllegalStateException) throw new RuntimeException("Failed to parse AI response: " + e.getMessage(), e);
+            throw new RuntimeException("Failed to parse Rewriter AI response", e);
         }
     }
 
@@ -533,7 +535,7 @@ public class AnalysisService {
                         : "");
 
         String aiResponse = aiService.chat(HIRING_MANAGER_PROMPT, userMessage);
-        log.debug("HiringManager AI response (first 500 chars): {}", aiResponse == null ? "null" : aiResponse.substring(0, Math.min(500, aiResponse.length())));
+        log.debug("HiringManager AI response: {} chars", aiResponse == null ? 0 : aiResponse.length());
 
         try {
             String jsonContent = extractJson(aiResponse);
@@ -596,7 +598,7 @@ public class AnalysisService {
                     .build();
 
         } catch (Exception e) {
-            log.error("Failed to parse Hiring Manager AI response: {}", aiResponse, e);
+            log.error("Failed to parse Hiring Manager AI response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
             throw new RuntimeException("Failed to parse Hiring Manager AI response", e);
         }
     }
@@ -667,7 +669,7 @@ public class AnalysisService {
             }
         }
 
-        log.error("No JSON braces found in AI output. Output was:\n{}", text);
+        log.error("No JSON braces found in AI output ({} chars)", text == null ? 0 : text.length());
         throw new IllegalArgumentException("AI response did not contain JSON object {...}");
     }
 

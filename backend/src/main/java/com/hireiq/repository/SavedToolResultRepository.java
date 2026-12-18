@@ -1,5 +1,7 @@
 package com.hireiq.repository;
 
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.Modifying;
 import com.hireiq.model.Resume;
 import com.hireiq.model.SavedToolResult;
 import com.hireiq.model.User;
@@ -17,4 +19,8 @@ public interface SavedToolResultRepository extends JpaRepository<SavedToolResult
     List<SavedToolResult> findByUserOrderByCreatedAtDesc(User user);
 
     Optional<SavedToolResult> findByIdAndUser(Long id, User user);
+
+    @Modifying
+    @Query("delete from SavedToolResult s where s.user = :user")
+    void deleteAllOf(User user);
 }

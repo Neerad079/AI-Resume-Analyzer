@@ -1,0 +1,10 @@
+.privacy { min-height: 100svh; background: var(--paper); }
+.privacy__top { padding: 23.5px max(var(--m), (100vw - 1560px) / 2) 0; }
+.privacy__main { max-width: 68ch; padding: 48px var(--m) 80px; margin-inline: max(0px, (100vw - 1560px) / 2); }
+.privacy h1 { font-size: clamp(48px, 7vw, 110px); line-height: .9; margin-left: -.04em; }
+.privacy__lead { margin-top: 24px; font-size: 19px; }
+.privacy h2 { margin-top: 44px; font-size: 26px; }
+.privacy p, .privacy li { margin-top: 12px; font-size: 17px; line-height: 1.55; }
+.privacy ul { padding-left: 1.2em; }
+.privacy .acts { margin-top: 48px; }
+@media (max-width: 899px) { .privacy__top { padding-top: 14.5px; } }

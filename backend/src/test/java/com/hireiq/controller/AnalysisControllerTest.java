@@ -22,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(controllers = AnalysisController.class)
+@org.springframework.context.annotation.Import(com.hireiq.config.RateLimiter.class)
 @AutoConfigureMockMvc(addFilters = false)
 public class AnalysisControllerTest {
 

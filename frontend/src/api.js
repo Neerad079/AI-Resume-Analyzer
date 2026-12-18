@@ -51,6 +51,11 @@ export const authAPI = {
   exchange: (code) => api.post('/auth/exchange', { code }, { _skipSignOut: true }),
 };
 
+// Your account, with everything saved under it
+export const accountAPI = {
+  delete: () => api.delete('/account'),
+};
+
 // The server answers with `isDefault`, but when saving it only reads `default`, so send both.
 const withDefault = (data) => ({ ...data, default: data.isDefault });
 

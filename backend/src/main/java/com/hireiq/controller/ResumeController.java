@@ -6,6 +6,7 @@ import com.hireiq.model.User;
 import com.hireiq.service.ResumeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/resumes")
 @RequiredArgsConstructor
+@Slf4j
 public class ResumeController {
 
     private final ResumeService resumeService;
@@ -35,7 +37,7 @@ public class ResumeController {
                     "extractedText", text
             ));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Failed to parse file: " + e.getMessage()));
+            return ResponseEntity.badRequest().body(Map.of("error", unreadable(e)));
         }
     }
 
@@ -61,8 +63,15 @@ public class ResumeController {
             ResumeResponse saved = resumeService.createResume(user, request);
             return ResponseEntity.ok(saved);
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Failed to parse and save resume: " + e.getMessage()));
+            return ResponseEntity.badRequest().body(Map.of("error", unreadable(e)));
         }
+    }
+
+    // Our own messages are safe to show; a parser's are not, so those only go to the log
+    private String unreadable(Exception e) {
+        if (e instanceof IllegalArgumentException) return e.getMessage();
+        log.warn("Could not read uploaded resume: {}", e.toString());
+        return "Couldn't read that file. Try a PDF, a .docx or a .txt file.";
     }
 
     @PostMapping

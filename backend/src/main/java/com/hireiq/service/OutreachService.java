@@ -80,7 +80,7 @@ public class OutreachService {
                     .build();
 
         } catch (Exception e) {
-            log.error("Failed to parse AI outreach response. Raw response: {}", aiResponse, e);
+            log.error("Failed to parse AI outreach response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
 
             // Resilient Fallback Regex Extraction if JSON parser still fails
             String linkedinDm = extractPattern(aiResponse, "\"linkedinDm\":\\s*\"(.*?)\"");

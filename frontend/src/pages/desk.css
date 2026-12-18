@@ -107,3 +107,9 @@
   .first { margin-inline: -6px; }
 }
 @media print { .shelf, .desk .acts, .desk__name { display: none; } }
+
+/* Your account, at the foot of the Resumes page */
+.account { max-width: 760px; margin-top: 64px; padding-top: 22px; border-top: 1.5px solid var(--rule); }
+.account h2 { font-size: 22px; }
+.account p { margin-top: 10px; color: var(--dim); }
+.account p .link { color: var(--ink); }
