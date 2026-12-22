@@ -1,4 +1,10 @@
-/* The pile. Colours and type come from index.css. */
+/* The pile. Colours and type come from index.css, except the desk: here it's a darker grey, and the sheets' sides are whiter, so the pile stands out from it.
+   It's set on html because the 3D pile reads its colours there. assets/pile/desk.webp and phone.webp are pictures of
+   the same desk, so redraw them if these change. */
+html:has(.land) {
+  --desk: #bac2c6; --desk-dim: #929da3; --dim: #2b3235;
+  --page-dim: #e2e6e8; --page-edge: #88939a; --page-under: #a9b2b6;
+}
 .land {
   --rule: color-mix(in srgb, var(--ink) 32%, transparent);
   font-size: 18px;

@@ -17,4 +17,11 @@ public class HealthController {
                 "version", "1.0.0"
         ));
     }
+
+    // Called every few minutes by an outside pinger so Render's free plan doesn't sleep.
+    // Keep it off the database, or Neon never gets to sleep.
+    @GetMapping("/ping")
+    public String ping() {
+        return "ok";
+    }
 }

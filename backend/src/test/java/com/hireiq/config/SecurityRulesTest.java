@@ -2,6 +2,7 @@ package com.hireiq.config;
 
 import com.hireiq.controller.AccountController;
 import com.hireiq.controller.AnalysisController;
+import com.hireiq.controller.HealthController;
 import com.hireiq.dto.DiagnoseResponse;
 import com.hireiq.model.User;
 import com.hireiq.repository.UserRepository;
@@ -22,13 +23,17 @@ import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 // The real security chain: who may call what, and the limits
-@WebMvcTest(controllers = {AnalysisController.class, AccountController.class})
+@WebMvcTest(controllers = {AnalysisController.class, AccountController.class, HealthController.class})
 @Import({SecurityConfig.class, RateLimiter.class, JwtService.class})
 @TestPropertySource(properties = {"limits.ai.per-hour=2", "limits.ai.per-day=10", "limits.ai.total-per-day=100"})
 class SecurityRulesTest {
@@ -82,6 +87,14 @@ class SecurityRulesTest {
         mvc.perform(delete("/api/account")).andExpect(status().isUnauthorized());
         mvc.perform(delete("/api/account").header("Authorization", signIn(4L, "d@example.com"))).andExpect(status().isNoContent());
         verify(accountService).deleteAccount(any());
+    }
+
+    // The pinger sends no token, and some pingers use HEAD
+    @Test
+    void pingIsOpenAndStaysOffTheDatabase() throws Exception {
+        mvc.perform(get("/ping")).andExpect(status().isOk()).andExpect(content().string("ok"));
+        mvc.perform(head("/ping")).andExpect(status().isOk());
+        verifyNoInteractions(userRepository);
     }
 
     @Test

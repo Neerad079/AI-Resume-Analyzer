@@ -36,5 +36,5 @@ In Vercel, set the root directory to `frontend` and add `VITE_API_URL=https://<y
 
 ## Good to know
 
-- Render's free plan sleeps after 15 minutes without traffic, so the next request waits for the app to start.
+- Render's free plan sleeps after 15 minutes without traffic, so the next request waits for the app to start. To keep it awake, have a free service such as UptimeRobot or cron-job.org call `https://<your-service>.onrender.com/ping` every 10 minutes. Don't use `/actuator/health` for this: it queries the database, so Neon never sleeps and its free hours run out.
 - Local development still uses MySQL from `docker-compose.yml`. A `DATABASE_URL` in `.env` is ignored by `./mvnw spring-boot:run`, so local runs don't touch the Neon database.
