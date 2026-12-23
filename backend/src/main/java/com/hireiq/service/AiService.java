@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -17,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.TimeoutException;
 
 @Service
 @Slf4j
@@ -31,6 +33,7 @@ public class AiService {
     private final String provider;
     private final String reasoningEffort;
     private final ObjectMapper objectMapper;
+    Duration timeLimit = Duration.ofSeconds(90); // normal answers take up to about 40 seconds
 
     public AiService(
             @Value("${ai.provider:nvidia}") String provider,
@@ -85,13 +88,22 @@ public class AiService {
      * Throws RuntimeException on any failure — no mock fallback.
      */
     public String chat(String systemPrompt, String userMessage) {
+        return send(buildRequestBody(systemPrompt, userMessage, LocalDate.now(ZONE)));
+    }
+
+    /** Same as chat, but the AI service only lets the model write valid JSON. */
+    public String chatJson(String systemPrompt, String userMessage) {
+        Map<String, Object> requestBody = buildRequestBody(systemPrompt, userMessage, LocalDate.now(ZONE));
+        requestBody.put("response_format", Map.of("type", "json_object"));
+        return send(requestBody);
+    }
+
+    private String send(Map<String, Object> requestBody) {
         if (apiKey == null || apiKey.isBlank() || apiKey.contains("dummy")) {
             throw new RuntimeException("AI API key is not configured. Please set AI_API_KEY in your environment.");
         }
 
         log.info("Calling AI model: {} via {}", model, provider);
-
-        Map<String, Object> requestBody = buildRequestBody(systemPrompt, userMessage, LocalDate.now(ZONE));
 
         try {
             String responseJson = webClient.post()
@@ -107,6 +119,9 @@ public class AiService {
                             })
                     )
                     .bodyToMono(String.class)
+                    // Nemotron sometimes finishes an answer but never ends the response
+                    .timeout(timeLimit)
+                    .onErrorMap(TimeoutException.class, e -> new RuntimeException("AI service took too long to answer"))
                     .block();
 
             JsonNode root = objectMapper.readTree(responseJson);

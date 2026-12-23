@@ -2,6 +2,10 @@ package com.hireiq.service;
 
 import com.hireiq.dto.BulletRewriteRequest;
 import com.hireiq.dto.BulletRewriteResponse;
+import com.hireiq.dto.DiagnoseRequest;
+import com.hireiq.dto.DiagnoseResponse;
+import com.hireiq.dto.InterviewPrepRequest;
+import com.hireiq.dto.InterviewPrepResponse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,6 +16,8 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -408,6 +414,62 @@ class AnalysisServiceTest {
         assertEquals(List.of("engineered"), res.getImpactSummary().getPowerVerbsIntroduced());
         assertEquals("High", res.getImpactSummary().getEstimatedAtsDensityImprovement());
     }
+
+    private static final String DIAGNOSIS = """
+            {"atsScore":4,"recruiterScore":3,"topRewrites":[{"original":"a","rewritten":"b"}],"whatIsWorking":["SQL"]}""";
+    // The mistake Nemotron makes: ]} where }] should be
+    private static final String SWAPPED_BRACKETS = DIAGNOSIS.replace("\"b\"}]", "\"b\"]}");
+
+    private static DiagnoseRequest diagnoseRequest() {
+        DiagnoseRequest req = new DiagnoseRequest();
+        req.setResumeText("Asha Menon, data analyst");
+        return req;
+    }
+
+    @Test
+    void diagnoseAsksAgainWhenTheAnswerIsBroken() {
+        when(aiService.chatJson(anyString(), anyString())).thenReturn(SWAPPED_BRACKETS, DIAGNOSIS);
+
+        DiagnoseResponse res = analysisService.diagnoseResume(diagnoseRequest());
+
+        assertEquals(4, res.getAtsScore());
+        assertEquals("b", res.getTopRewrites().get(0).getRewritten());
+        verify(aiService, times(2)).chatJson(anyString(), anyString());
+    }
+
+    @Test
+    void diagnoseGivesUpAfterTwoBrokenAnswers() {
+        when(aiService.chatJson(anyString(), anyString())).thenReturn(SWAPPED_BRACKETS);
+
+        RuntimeException e = assertThrows(RuntimeException.class, () -> analysisService.diagnoseResume(diagnoseRequest()));
+
+        assertEquals("Failed to parse Diagnoser AI response", e.getMessage());
+        verify(aiService, times(2)).chatJson(anyString(), anyString());
+    }
+
+    @Test
+    void diagnoseDoesNotAskAgainWhenTheServiceItselfFails() {
+        when(aiService.chatJson(anyString(), anyString())).thenThrow(new RuntimeException("AI service returned 429"));
+
+        RuntimeException e = assertThrows(RuntimeException.class, () -> analysisService.diagnoseResume(diagnoseRequest()));
+
+        assertEquals("AI service returned 429", e.getMessage());
+        verify(aiService, times(1)).chatJson(anyString(), anyString());
+    }
+
+    @Test
+    void interviewPrepAsksAgainWhenTheAnswerIsBroken() {
+        String good = """
+                {"confidenceToHireScore":6,"softSpots":["No SQL shown"],"coachingDefense":[{"threat":"a","closeWith":"b"}]}""";
+        when(aiService.chatJson(anyString(), anyString())).thenReturn(good.replace("\"b\"}]", "\"b\"]}"), good);
+        InterviewPrepRequest req = new InterviewPrepRequest();
+        req.setResumeText("Asha Menon, data analyst");
+        req.setJobDescription("Junior Data Analyst");
+
+        InterviewPrepResponse res = analysisService.prepareForInterview(req);
+
+        assertEquals(6, res.getConfidenceToHireScore());
+        assertEquals("b", res.getCoachingDefense().get(0).getCloseWith());
+        verify(aiService, times(2)).chatJson(anyString(), anyString());
+    }
 }
-
-

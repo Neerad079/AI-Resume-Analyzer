@@ -6,6 +6,7 @@ const AI = [
   [/response was empty|token limit/i, 'The AI sent back an empty answer. That can happen with very long text, so try trimming the resume or the job post.'],
   [/no bullet triage results/i, 'HireIQ didn’t find any bullets to grade. Put what you did in each job and project on its own line, then try again.'],
   [/failed to parse .*ai response|unexpected response structure/i, 'The AI’s answer came back garbled. Trying again usually fixes it.'],
+  [/took too long/i, 'The AI took too long to answer, so HireIQ stopped waiting. Try again.'],
   [/ai service returned|ai api call failed/i, 'The AI service didn’t answer properly. Try again in a minute.'],
 ];
 

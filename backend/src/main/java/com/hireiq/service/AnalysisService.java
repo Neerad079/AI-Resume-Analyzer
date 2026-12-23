@@ -1,6 +1,7 @@
 package com.hireiq.service;
 
 import com.fasterxml.jackson.core.json.JsonReadFeature;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -271,17 +272,11 @@ public class AnalysisService {
                         ? "\n=== TARGET ROLE ===\n" + request.getTargetRole()
                         : "");
 
-        String aiResponse = aiService.chat(DIAGNOSER_PROMPT, userMessage);
+        return askForJson(DIAGNOSER_PROMPT, userMessage, "Diagnoser", this::readDiagnosis);
+    }
 
-        try {
-            String jsonContent = extractJson(aiResponse);
-            ObjectMapper mapper = buildMapper();
-            return mapper.readValue(jsonContent, DiagnoseResponse.class);
-
-        } catch (Exception e) {
-            log.error("Failed to parse Diagnoser AI response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
-            throw new RuntimeException("Failed to parse Diagnoser AI response", e);
-        }
+    private DiagnoseResponse readDiagnosis(String aiResponse) throws JsonProcessingException {
+        return buildMapper().readValue(extractJson(aiResponse), DiagnoseResponse.class);
     }
 
     /**
@@ -534,79 +529,96 @@ public class AnalysisService {
                         ? "\n=== TARGET COMPANY ===\n" + request.getTargetCompany()
                         : "");
 
-        String aiResponse = aiService.chat(HIRING_MANAGER_PROMPT, userMessage);
-        log.debug("HiringManager AI response: {} chars", aiResponse == null ? 0 : aiResponse.length());
+        return askForJson(HIRING_MANAGER_PROMPT, userMessage, "Hiring Manager", this::readInterviewPrep);
+    }
 
+    private InterviewPrepResponse readInterviewPrep(String aiResponse) throws JsonProcessingException {
+        String jsonContent = extractJson(aiResponse);
+        ObjectMapper mapper = buildMapper();
+
+        // Pass 1: Direct deserialization
         try {
-            String jsonContent = extractJson(aiResponse);
-            ObjectMapper mapper = buildMapper();
-
-            // Pass 1: Direct deserialization
-            try {
-                return mapper.readValue(jsonContent, InterviewPrepResponse.class);
-            } catch (Exception parseEx) {
-                log.warn("Direct InterviewPrepResponse parse failed ({}), trying manual map extraction", parseEx.getMessage());
-            }
-
-            // Pass 2: Manual map extraction — handles snake_case / field mismatches
-            Map<String, Object> parsed = mapper.readValue(jsonContent, new TypeReference<>() {});
-
-            @SuppressWarnings("unchecked")
-            List<Map<String, Object>> rawQuestions = (List<Map<String, Object>>) parsed.getOrDefault("interrogationBrief", List.of());
-            List<InterviewPrepResponse.InterviewQuestion> questions = rawQuestions.stream().map(q ->
-                    InterviewPrepResponse.InterviewQuestion.builder()
-                            .category((String) q.getOrDefault("category", "General"))
-                            .question((String) q.getOrDefault("question", ""))
-                            .whyAsked((String) q.getOrDefault("whyAsked", ""))
-                            .weakAnswer((String) q.getOrDefault("weakAnswer", ""))
-                            .strongAnswer((String) q.getOrDefault("strongAnswer", ""))
-                            .build()
-            ).toList();
-
-            @SuppressWarnings("unchecked")
-            List<Map<String, Object>> rawThreats = (List<Map<String, Object>>) parsed.getOrDefault("credibilityThreats", List.of());
-            List<InterviewPrepResponse.CredibilityThreat> threats = rawThreats.stream().map(t ->
-                    InterviewPrepResponse.CredibilityThreat.builder()
-                            .claim((String) t.getOrDefault("claim", ""))
-                            .whyItsThreat((String) t.getOrDefault("whyItsThreat", ""))
-                            .whatToSay((String) t.getOrDefault("whatToSay", ""))
-                            .build()
-            ).toList();
-
-            @SuppressWarnings("unchecked")
-            List<Map<String, Object>> rawDefense = (List<Map<String, Object>>) parsed.getOrDefault("coachingDefense", List.of());
-            List<InterviewPrepResponse.DefenseFramework> defense = rawDefense.stream().map(d ->
-                    InterviewPrepResponse.DefenseFramework.builder()
-                            .threat((String) d.getOrDefault("threat", ""))
-                            .leadWith((String) d.getOrDefault("leadWith", ""))
-                            .supportWith((String) d.getOrDefault("supportWith", ""))
-                            .defuseWith((String) d.getOrDefault("defuseWith", ""))
-                            .closeWith((String) d.getOrDefault("closeWith", ""))
-                            .build()
-            ).toList();
-
-            return InterviewPrepResponse.builder()
-                    .confidenceToHireScore(((Number) parsed.getOrDefault("confidenceToHireScore", 5)).intValue())
-                    .riskClassification((String) parsed.getOrDefault("riskClassification", "Medium"))
-                    .primaryConcern((String) parsed.getOrDefault("primaryConcern", ""))
-                    .credibilityThreats(threats)
-                    .softSpots(toStringList(parsed.get("softSpots")))
-                    .cultureFitConcerns(toStringList(parsed.get("cultureFitConcerns")))
-                    .fortressStrengths(toStringList(parsed.get("fortressStrengths")))
-                    .interrogationBrief(questions)
-                    .coachingDefense(defense)
-                    .build();
-
-        } catch (Exception e) {
-            log.error("Failed to parse Hiring Manager AI response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
-            throw new RuntimeException("Failed to parse Hiring Manager AI response", e);
+            return mapper.readValue(jsonContent, InterviewPrepResponse.class);
+        } catch (Exception parseEx) {
+            log.warn("Direct InterviewPrepResponse parse failed ({}), trying manual map extraction", parseEx.getMessage());
         }
+
+        // Pass 2: Manual map extraction — handles snake_case / field mismatches
+        Map<String, Object> parsed = mapper.readValue(jsonContent, new TypeReference<>() {});
+
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> rawQuestions = (List<Map<String, Object>>) parsed.getOrDefault("interrogationBrief", List.of());
+        List<InterviewPrepResponse.InterviewQuestion> questions = rawQuestions.stream().map(q ->
+                InterviewPrepResponse.InterviewQuestion.builder()
+                        .category((String) q.getOrDefault("category", "General"))
+                        .question((String) q.getOrDefault("question", ""))
+                        .whyAsked((String) q.getOrDefault("whyAsked", ""))
+                        .weakAnswer((String) q.getOrDefault("weakAnswer", ""))
+                        .strongAnswer((String) q.getOrDefault("strongAnswer", ""))
+                        .build()
+        ).toList();
+
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> rawThreats = (List<Map<String, Object>>) parsed.getOrDefault("credibilityThreats", List.of());
+        List<InterviewPrepResponse.CredibilityThreat> threats = rawThreats.stream().map(t ->
+                InterviewPrepResponse.CredibilityThreat.builder()
+                        .claim((String) t.getOrDefault("claim", ""))
+                        .whyItsThreat((String) t.getOrDefault("whyItsThreat", ""))
+                        .whatToSay((String) t.getOrDefault("whatToSay", ""))
+                        .build()
+        ).toList();
+
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> rawDefense = (List<Map<String, Object>>) parsed.getOrDefault("coachingDefense", List.of());
+        List<InterviewPrepResponse.DefenseFramework> defense = rawDefense.stream().map(d ->
+                InterviewPrepResponse.DefenseFramework.builder()
+                        .threat((String) d.getOrDefault("threat", ""))
+                        .leadWith((String) d.getOrDefault("leadWith", ""))
+                        .supportWith((String) d.getOrDefault("supportWith", ""))
+                        .defuseWith((String) d.getOrDefault("defuseWith", ""))
+                        .closeWith((String) d.getOrDefault("closeWith", ""))
+                        .build()
+        ).toList();
+
+        return InterviewPrepResponse.builder()
+                .confidenceToHireScore(((Number) parsed.getOrDefault("confidenceToHireScore", 5)).intValue())
+                .riskClassification((String) parsed.getOrDefault("riskClassification", "Medium"))
+                .primaryConcern((String) parsed.getOrDefault("primaryConcern", ""))
+                .credibilityThreats(threats)
+                .softSpots(toStringList(parsed.get("softSpots")))
+                .cultureFitConcerns(toStringList(parsed.get("cultureFitConcerns")))
+                .fortressStrengths(toStringList(parsed.get("fortressStrengths")))
+                .interrogationBrief(questions)
+                .coachingDefense(defense)
+                .build();
     }
 
 
     // ═════════════════════════════════════════════════════════════════════════════
     // PRIVATE HELPERS
     // ═════════════════════════════════════════════════════════════════════════════
+
+    private interface AnswerReader<T> {
+        T read(String aiResponse) throws JsonProcessingException;
+    }
+
+    /**
+     * Asks in JSON mode, and once more if the answer can't be read. Without JSON mode, Nemotron sometimes
+     * swaps closing brackets in long answers, or finishes one and never ends the response.
+     */
+    private <T> T askForJson(String prompt, String userMessage, String name, AnswerReader<T> reader) {
+        try {
+            return reader.read(aiService.chatJson(prompt, userMessage));
+        } catch (JsonProcessingException | IllegalArgumentException | ClassCastException e) {
+            log.warn("{} AI response could not be read, asking again", name);
+        }
+        try {
+            return reader.read(aiService.chatJson(prompt, userMessage));
+        } catch (JsonProcessingException | IllegalArgumentException | ClassCastException e) {
+            log.error("Failed to parse {} AI response twice", name, e);
+            throw new RuntimeException("Failed to parse " + name + " AI response", e);
+        }
+    }
 
     private ObjectMapper buildMapper() {
         return JsonMapper.builder()
