@@ -6,6 +6,7 @@ import com.hireiq.dto.DiagnoseRequest;
 import com.hireiq.dto.DiagnoseResponse;
 import com.hireiq.dto.InterviewPrepRequest;
 import com.hireiq.dto.InterviewPrepResponse;
+import com.hireiq.dto.MatchRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -428,40 +429,40 @@ class AnalysisServiceTest {
 
     @Test
     void diagnoseAsksAgainWhenTheAnswerIsBroken() {
-        when(aiService.chatJson(anyString(), anyString())).thenReturn(SWAPPED_BRACKETS, DIAGNOSIS);
+        when(aiService.chat(anyString(), anyString())).thenReturn(SWAPPED_BRACKETS, DIAGNOSIS);
 
         DiagnoseResponse res = analysisService.diagnoseResume(diagnoseRequest());
 
         assertEquals(4, res.getAtsScore());
         assertEquals("b", res.getTopRewrites().get(0).getRewritten());
-        verify(aiService, times(2)).chatJson(anyString(), anyString());
+        verify(aiService, times(2)).chat(anyString(), anyString());
     }
 
     @Test
     void diagnoseGivesUpAfterTwoBrokenAnswers() {
-        when(aiService.chatJson(anyString(), anyString())).thenReturn(SWAPPED_BRACKETS);
+        when(aiService.chat(anyString(), anyString())).thenReturn(SWAPPED_BRACKETS);
 
         RuntimeException e = assertThrows(RuntimeException.class, () -> analysisService.diagnoseResume(diagnoseRequest()));
 
         assertEquals("Failed to parse Diagnoser AI response", e.getMessage());
-        verify(aiService, times(2)).chatJson(anyString(), anyString());
+        verify(aiService, times(2)).chat(anyString(), anyString());
     }
 
     @Test
     void diagnoseDoesNotAskAgainWhenTheServiceItselfFails() {
-        when(aiService.chatJson(anyString(), anyString())).thenThrow(new RuntimeException("AI service returned 429"));
+        when(aiService.chat(anyString(), anyString())).thenThrow(new RuntimeException("AI service returned 429"));
 
         RuntimeException e = assertThrows(RuntimeException.class, () -> analysisService.diagnoseResume(diagnoseRequest()));
 
         assertEquals("AI service returned 429", e.getMessage());
-        verify(aiService, times(1)).chatJson(anyString(), anyString());
+        verify(aiService, times(1)).chat(anyString(), anyString());
     }
 
     @Test
     void interviewPrepAsksAgainWhenTheAnswerIsBroken() {
         String good = """
                 {"confidenceToHireScore":6,"softSpots":["No SQL shown"],"coachingDefense":[{"threat":"a","closeWith":"b"}]}""";
-        when(aiService.chatJson(anyString(), anyString())).thenReturn(good.replace("\"b\"}]", "\"b\"]}"), good);
+        when(aiService.chat(anyString(), anyString())).thenReturn(good.replace("\"b\"}]", "\"b\"]}"), good);
         InterviewPrepRequest req = new InterviewPrepRequest();
         req.setResumeText("Asha Menon, data analyst");
         req.setJobDescription("Junior Data Analyst");
@@ -470,6 +471,29 @@ class AnalysisServiceTest {
 
         assertEquals(6, res.getConfidenceToHireScore());
         assertEquals("b", res.getCoachingDefense().get(0).getCloseWith());
-        verify(aiService, times(2)).chatJson(anyString(), anyString());
+        verify(aiService, times(2)).chat(anyString(), anyString());
+    }
+
+    @Test
+    void polishBulletsAsksAgainWhenTheAnswerIsBroken() {
+        String good = """
+                {"overallBulletGrade":"C","triageResults":[{"original":"a","grade":"C","rewritten":"b"}]}""";
+        when(aiService.chat(anyString(), anyString())).thenReturn(good.replace("\"grade\":\"C\"", "\"grade\",\"C\""), good);
+        BulletRewriteRequest req = new BulletRewriteRequest();
+        req.setResumeText("Built dashboards.");
+
+        assertEquals("b", analysisService.rewriteBullets(req).getTriageResults().get(0).getRewritten());
+        verify(aiService, times(2)).chat(anyString(), anyString());
+    }
+
+    @Test
+    void recruiterMatchAsksAgainWhenTheAnswerIsBroken() {
+        when(aiService.chat(anyString(), anyString())).thenReturn("{\"matchScore\":null}", "{\"matchScore\":62,\"fitScore\":6}");
+        MatchRequest req = new MatchRequest();
+        req.setResumeText("Asha Menon, data analyst");
+        req.setJobDescription("Junior Data Analyst");
+
+        assertEquals(62, analysisService.analyzeMatch(req).getMatchScore());
+        verify(aiService, times(2)).chat(anyString(), anyString());
     }
 }

@@ -6,12 +6,10 @@ import org.junit.jupiter.api.Test;
 import java.net.InetSocketAddress;
 import java.time.Duration;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Map;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -69,27 +67,10 @@ class AiServiceTest {
     }
 
     @Test
-    void onlyChatJsonTurnsOnJsonMode() throws Exception {
-        List<String> sent = new CopyOnWriteArrayList<>();
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.createContext("/chat/completions", exchange -> {
-            sent.add(new String(exchange.getRequestBody().readAllBytes()));
-            byte[] reply = "{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":\"{}\"}}]}".getBytes();
-            exchange.getResponseHeaders().add("Content-Type", "application/json");
-            exchange.sendResponseHeaders(200, reply.length);
-            exchange.getResponseBody().write(reply);
-            exchange.close();
-        });
-        server.start();
-        try {
-            AiService service = new AiService("nvidia", "test-key", "m", "http://127.0.0.1:" + server.getAddress().getPort(), "none");
-            service.chat("sys", "usr");
-            service.chatJson("sys", "usr");
-        } finally {
-            server.stop(0);
-        }
-        assertFalse(sent.get(0).contains("response_format"));
-        assertTrue(sent.get(1).contains("\"response_format\":{\"type\":\"json_object\"}"));
+    void buildRequestBody_asksForJsonOnly() {
+        AiService service = new AiService("nvidia", "test-key", "m", "https://integrate.api.nvidia.com/v1", "none");
+
+        assertEquals(Map.of("type", "json_object"), service.buildRequestBody("sys", "usr", LocalDate.of(2026, 12, 23)).get("response_format"));
     }
 
     // What Nemotron does when it hangs: the response starts, and never ends

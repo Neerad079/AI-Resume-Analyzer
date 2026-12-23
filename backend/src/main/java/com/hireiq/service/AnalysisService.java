@@ -229,32 +229,28 @@ public class AnalysisService {
                 %s
                 """, request.getJobDescription(), request.getResumeText());
 
-        String aiResponse = aiService.chat(RECRUITER_PROMPT, userMessage);
+        return askForJson(RECRUITER_PROMPT, userMessage, "Recruiter", this::readMatch);
+    }
 
-        try {
-            String jsonContent = extractJson(aiResponse);
-            ObjectMapper mapper = buildMapper();
-            Map<String, Object> parsed = mapper.readValue(jsonContent, new TypeReference<>() {});
+    private MatchResponse readMatch(String aiResponse) throws JsonProcessingException {
+        String jsonContent = extractJson(aiResponse);
+        ObjectMapper mapper = buildMapper();
+        Map<String, Object> parsed = mapper.readValue(jsonContent, new TypeReference<>() {});
 
-            return MatchResponse.builder()
-                    .matchScore(((Number) parsed.getOrDefault("matchScore", 50)).intValue())
-                    .fitScore(((Number) parsed.getOrDefault("fitScore", 5)).intValue())
-                    .recommendation((String) parsed.getOrDefault("recommendation", "Submit with Tailoring"))
-                    .missingSkills(toStringList(parsed.get("missingSkills")))
-                    .keywordSuggestions(toStringList(parsed.get("keywordSuggestions")))
-                    .atsFlags(toStringList(parsed.get("atsFlags")))
-                    .mustFix(toStringList(parsed.get("mustFix")))
-                    .shouldFix(toStringList(parsed.get("shouldFix")))
-                    .strongAssets(toStringList(parsed.get("strongAssets")))
-                    .honestTake((String) parsed.getOrDefault("honestTake", ""))
-                    .coverLetterPriority(toStringList(parsed.get("coverLetterPriority")))
-                    .summary((String) parsed.getOrDefault("summary", "Analysis completed."))
-                    .build();
-
-        } catch (Exception e) {
-            log.error("Failed to parse Recruiter AI response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
-            throw new RuntimeException("Failed to parse Recruiter AI response", e);
-        }
+        return MatchResponse.builder()
+                .matchScore(((Number) parsed.getOrDefault("matchScore", 50)).intValue())
+                .fitScore(((Number) parsed.getOrDefault("fitScore", 5)).intValue())
+                .recommendation((String) parsed.getOrDefault("recommendation", "Submit with Tailoring"))
+                .missingSkills(toStringList(parsed.get("missingSkills")))
+                .keywordSuggestions(toStringList(parsed.get("keywordSuggestions")))
+                .atsFlags(toStringList(parsed.get("atsFlags")))
+                .mustFix(toStringList(parsed.get("mustFix")))
+                .shouldFix(toStringList(parsed.get("shouldFix")))
+                .strongAssets(toStringList(parsed.get("strongAssets")))
+                .honestTake((String) parsed.getOrDefault("honestTake", ""))
+                .coverLetterPriority(toStringList(parsed.get("coverLetterPriority")))
+                .summary((String) parsed.getOrDefault("summary", "Analysis completed."))
+                .build();
     }
 
     /**
@@ -298,216 +294,209 @@ public class AnalysisService {
                         ? "\n=== CANDIDATE ROLE ===\n" + request.getCandidateRole()
                         : "");
 
-        String aiResponse = aiService.chat(REWRITER_PROMPT, userMessage);
-        log.debug("Rewriter AI response: {} chars", aiResponse == null ? 0 : aiResponse.length());
+        return askForJson(REWRITER_PROMPT, userMessage, "Rewriter", this::readBullets);
+    }
 
+    private BulletRewriteResponse readBullets(String aiResponse) throws JsonProcessingException {
+        String jsonContent = extractJson(aiResponse);
+        ObjectMapper mapper = buildMapper();
+
+        BulletRewriteResponse response = null;
+
+        // Pass 1: Try direct deserialization
         try {
-            String jsonContent = extractJson(aiResponse);
-            ObjectMapper mapper = buildMapper();
+            response = mapper.readValue(jsonContent, BulletRewriteResponse.class);
+        } catch (Exception parseEx) {
+            log.warn("Direct BulletRewriteResponse parse failed ({}), trying manual map extraction", parseEx.getMessage());
+        }
 
-            BulletRewriteResponse response = null;
-
-            // Pass 1: Try direct deserialization
+        // Pass 2: Manual map extraction fallback if needed
+        if (response == null || response.getTriageResults() == null || response.getTriageResults().isEmpty()) {
+            Map<String, Object> parsed;
             try {
-                response = mapper.readValue(jsonContent, BulletRewriteResponse.class);
-            } catch (Exception parseEx) {
-                log.warn("Direct BulletRewriteResponse parse failed ({}), trying manual map extraction", parseEx.getMessage());
+                parsed = mapper.readValue(jsonContent, new TypeReference<>() {});
+            } catch (Exception ex) {
+                log.warn("Pass 2 readValue failed ({}), attempting repairTruncatedJson", ex.getMessage());
+                String repaired = repairTruncatedJson(jsonContent);
+                parsed = mapper.readValue(repaired, new TypeReference<>() {});
+            }
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> rawBullets = (List<Map<String, Object>>) parsed.getOrDefault("triageResults",
+                    parsed.getOrDefault("bullets",
+                    parsed.getOrDefault("results",
+                    parsed.getOrDefault("rewrites",
+                    parsed.getOrDefault("bulletAnalysis", List.of())))));
+
+            List<BulletRewriteResponse.BulletAnalysis> bullets = rawBullets.stream().map(b -> {
+                String orig = (String) b.getOrDefault("original", b.getOrDefault("bullet", ""));
+                String gr = (String) b.getOrDefault("grade", b.getOrDefault("rating", "C"));
+                String prob = (String) b.getOrDefault("problem", b.getOrDefault("issue", b.getOrDefault("feedback", "")));
+                String rew = (String) b.getOrDefault("rewritten", b.getOrDefault("rewrite", b.getOrDefault("suggested", "")));
+                String achX = (String) b.getOrDefault("achievementX", "");
+                String metY = (String) b.getOrDefault("metricY", "");
+                String methZ = (String) b.getOrDefault("methodZ", "");
+                String xyz = (String) b.getOrDefault("xyzFormula", null);
+                if (xyz == null && (!achX.isBlank() || !metY.isBlank() || !methZ.isBlank())) {
+                    xyz = String.format("Accomplished [%s], as measured by [%s], by doing [%s]", achX, metY, methZ);
+                }
+                return BulletRewriteResponse.BulletAnalysis.builder()
+                        .original(orig)
+                        .grade(gr != null ? gr.toUpperCase().trim() : "C")
+                        .gradeLabel((String) b.getOrDefault("gradeLabel", ""))
+                        .problem(prob)
+                        .rewritten(rew)
+                        .achievementX(achX)
+                        .metricY(metY)
+                        .methodZ(methZ)
+                        .metricsNeeded((String) b.getOrDefault("metricsNeeded", null))
+                        .xyzFormula(xyz)
+                        .build();
+            }).toList();
+
+            List<BulletRewriteResponse.VerbUpgrade> verbBank = null;
+            if (parsed.get("verbUpgradeBank") instanceof List<?> vl) {
+                verbBank = vl.stream()
+                        .filter(item -> item instanceof Map<?, ?>)
+                        .map(item -> (Map<?, ?>) item)
+                        .map(v -> {
+                            String weak = v.get("weak") instanceof String s ? s : "";
+                            return BulletRewriteResponse.VerbUpgrade.builder()
+                                    .weak(weak)
+                                    .alternatives(toStringList(v.get("alternatives")))
+                                    .build();
+                        })
+                        .toList();
             }
 
-            // Pass 2: Manual map extraction fallback if needed
-            if (response == null || response.getTriageResults() == null || response.getTriageResults().isEmpty()) {
-                Map<String, Object> parsed;
-                try {
-                    parsed = mapper.readValue(jsonContent, new TypeReference<>() {});
-                } catch (Exception ex) {
-                    log.warn("Pass 2 readValue failed ({}), attempting repairTruncatedJson", ex.getMessage());
-                    String repaired = repairTruncatedJson(jsonContent);
-                    parsed = mapper.readValue(repaired, new TypeReference<>() {});
-                }
-                @SuppressWarnings("unchecked")
-                List<Map<String, Object>> rawBullets = (List<Map<String, Object>>) parsed.getOrDefault("triageResults",
-                        parsed.getOrDefault("bullets",
-                        parsed.getOrDefault("results",
-                        parsed.getOrDefault("rewrites",
-                        parsed.getOrDefault("bulletAnalysis", List.of())))));
+            BulletRewriteResponse.ImpactSummary parsedImpact = null;
+            if (parsed.get("impactSummary") instanceof Map<?, ?> impactRaw) {
+                int defaultTotal = bullets.size();
+                int bulletsTotal = impactRaw.get("bulletsTotal") instanceof Number n ? n.intValue() : defaultTotal;
+                int bulletsUpgraded = impactRaw.get("bulletsUpgraded") instanceof Number n ? n.intValue() : defaultTotal;
+                int metricsAdded = impactRaw.get("metricsAdded") instanceof Number n ? n.intValue() : defaultTotal;
+                String density = impactRaw.get("estimatedAtsDensityImprovement") instanceof String s ? s : "High";
 
-                List<BulletRewriteResponse.BulletAnalysis> bullets = rawBullets.stream().map(b -> {
-                    String orig = (String) b.getOrDefault("original", b.getOrDefault("bullet", ""));
-                    String gr = (String) b.getOrDefault("grade", b.getOrDefault("rating", "C"));
-                    String prob = (String) b.getOrDefault("problem", b.getOrDefault("issue", b.getOrDefault("feedback", "")));
-                    String rew = (String) b.getOrDefault("rewritten", b.getOrDefault("rewrite", b.getOrDefault("suggested", "")));
-                    String achX = (String) b.getOrDefault("achievementX", "");
-                    String metY = (String) b.getOrDefault("metricY", "");
-                    String methZ = (String) b.getOrDefault("methodZ", "");
-                    String xyz = (String) b.getOrDefault("xyzFormula", null);
-                    if (xyz == null && (!achX.isBlank() || !metY.isBlank() || !methZ.isBlank())) {
-                        xyz = String.format("Accomplished [%s], as measured by [%s], by doing [%s]", achX, metY, methZ);
-                    }
-                    return BulletRewriteResponse.BulletAnalysis.builder()
-                            .original(orig)
-                            .grade(gr != null ? gr.toUpperCase().trim() : "C")
-                            .gradeLabel((String) b.getOrDefault("gradeLabel", ""))
-                            .problem(prob)
-                            .rewritten(rew)
-                            .achievementX(achX)
-                            .metricY(metY)
-                            .methodZ(methZ)
-                            .metricsNeeded((String) b.getOrDefault("metricsNeeded", null))
-                            .xyzFormula(xyz)
-                            .build();
-                }).toList();
-
-                List<BulletRewriteResponse.VerbUpgrade> verbBank = null;
-                if (parsed.get("verbUpgradeBank") instanceof List<?> vl) {
-                    verbBank = vl.stream()
-                            .filter(item -> item instanceof Map<?, ?>)
-                            .map(item -> (Map<?, ?>) item)
-                            .map(v -> {
-                                String weak = v.get("weak") instanceof String s ? s : "";
-                                return BulletRewriteResponse.VerbUpgrade.builder()
-                                        .weak(weak)
-                                        .alternatives(toStringList(v.get("alternatives")))
-                                        .build();
-                            })
-                            .toList();
-                }
-
-                BulletRewriteResponse.ImpactSummary parsedImpact = null;
-                if (parsed.get("impactSummary") instanceof Map<?, ?> impactRaw) {
-                    int defaultTotal = bullets.size();
-                    int bulletsTotal = impactRaw.get("bulletsTotal") instanceof Number n ? n.intValue() : defaultTotal;
-                    int bulletsUpgraded = impactRaw.get("bulletsUpgraded") instanceof Number n ? n.intValue() : defaultTotal;
-                    int metricsAdded = impactRaw.get("metricsAdded") instanceof Number n ? n.intValue() : defaultTotal;
-                    String density = impactRaw.get("estimatedAtsDensityImprovement") instanceof String s ? s : "High";
-
-                    parsedImpact = BulletRewriteResponse.ImpactSummary.builder()
-                            .bulletsTotal(bulletsTotal)
-                            .bulletsUpgraded(bulletsUpgraded)
-                            .metricsAdded(metricsAdded)
-                            .powerVerbsIntroduced(toStringList(impactRaw.get("powerVerbsIntroduced")))
-                            .estimatedAtsDensityImprovement(density)
-                            .build();
-                }
-
-                String overallGrade = (String) parsed.getOrDefault("overallBulletGrade", null);
-
-                response = BulletRewriteResponse.builder()
-                        .overallBulletGrade(overallGrade)
-                        .criticalSummary((String) parsed.getOrDefault("criticalSummary", null))
-                        .topPriorityActions(toStringList(parsed.getOrDefault("topPriorityActions", parsed.get("actions"))))
-                        .triageResults(bullets)
-                        .verbUpgradeBank(verbBank)
-                        .impactSummary(parsedImpact)
+                parsedImpact = BulletRewriteResponse.ImpactSummary.builder()
+                        .bulletsTotal(bulletsTotal)
+                        .bulletsUpgraded(bulletsUpgraded)
+                        .metricsAdded(metricsAdded)
+                        .powerVerbsIntroduced(toStringList(impactRaw.get("powerVerbsIntroduced")))
+                        .estimatedAtsDensityImprovement(density)
                         .build();
             }
 
-            // Post-processing: Guarantee non-null fields, clean grades, and synthesize xyzFormula
-            if (response.getTriageResults() == null) {
-                response.setTriageResults(new java.util.ArrayList<>());
-            } else {
-                for (BulletRewriteResponse.BulletAnalysis b : response.getTriageResults()) {
-                    if (b.getGrade() != null) {
-                        String g = b.getGrade().toUpperCase().trim();
-                        if (g.length() > 1) g = g.substring(0, 1);
-                        if (!List.of("S", "A", "B", "C", "D").contains(g)) g = "C";
-                        b.setGrade(g);
-                    } else {
-                        b.setGrade("C");
-                    }
-                    if (b.getXyzFormula() == null && (b.getAchievementX() != null || b.getMetricY() != null || b.getMethodZ() != null)) {
-                        b.setXyzFormula(String.format("Accomplished [%s], as measured by [%s], by doing [%s]",
-                                b.getAchievementX() != null ? b.getAchievementX() : "...",
-                                b.getMetricY() != null ? b.getMetricY() : "...",
-                                b.getMethodZ() != null ? b.getMethodZ() : "..."));
-                    }
-                }
-            }
+            String overallGrade = (String) parsed.getOrDefault("overallBulletGrade", null);
 
-            if (response.getOverallBulletGrade() == null || response.getOverallBulletGrade().isBlank()) {
-                if (response.getTriageResults() != null && !response.getTriageResults().isEmpty()) {
-                    if (response.getTriageResults().size() == 1) {
-                        response.setOverallBulletGrade(response.getTriageResults().get(0).getGrade());
-                    } else {
-                        double sum = 0.0;
-                        for (BulletRewriteResponse.BulletAnalysis b : response.getTriageResults()) {
-                            sum += switch (b.getGrade() != null ? b.getGrade() : "C") {
-                                case "S" -> 4.0;
-                                case "A" -> 3.0;
-                                case "B" -> 2.0;
-                                case "C" -> 1.0;
-                                case "D" -> 0.0;
-                                default -> 1.0;
-                            };
-                        }
-                        double mean = sum / response.getTriageResults().size();
-                        int rounded = (int) Math.round(mean);
-                        String calculatedGrade = switch (rounded) {
-                            case 4 -> "S";
-                            case 3 -> "A";
-                            case 2 -> "B";
-                            case 1 -> "C";
-                            default -> "D";
-                        };
-                        response.setOverallBulletGrade(calculatedGrade);
-                    }
-                } else {
-                    response.setOverallBulletGrade("B");
-                }
-            } else {
-                String g = response.getOverallBulletGrade().toUpperCase().trim();
-                if (g.length() > 1) g = g.substring(0, 1);
-                if (!List.of("S", "A", "B", "C", "D").contains(g)) g = "B";
-                response.setOverallBulletGrade(g);
-            }
-
-            if (response.getTriageResults() == null || response.getTriageResults().isEmpty()) {
-                throw new IllegalStateException("AI response contained no bullet triage results");
-            }
-
-            if (response.getCriticalSummary() == null || response.getCriticalSummary().isBlank()) {
-                response.setCriticalSummary(String.format("Audited %d resume bullet points using the Google X-Y-Z formula for measurable impact.",
-                        response.getTriageResults().size()));
-            }
-
-            if (response.getTopPriorityActions() == null || response.getTopPriorityActions().isEmpty()) {
-                response.setTopPriorityActions(List.of(
-                        "Replace passive duty statements with quantifiable impact metrics",
-                        "Adopt Google's Accomplished [X], as measured by [Y], by doing [Z] structure",
-                        "Lead every achievement with a decisive action verb"
-                ));
-            }
-
-            if (response.getVerbUpgradeBank() == null) {
-                response.setVerbUpgradeBank(List.of());
-            }
-
-            if (response.getImpactSummary() == null) {
-                int totalBullets = response.getTriageResults().size();
-                response.setImpactSummary(BulletRewriteResponse.ImpactSummary.builder()
-                        .bulletsTotal(totalBullets)
-                        .bulletsUpgraded(totalBullets)
-                        .metricsAdded(totalBullets)
-                        .powerVerbsIntroduced(List.of())
-                        .estimatedAtsDensityImprovement("High")
-                        .build());
-            } else {
-                if (response.getImpactSummary().getPowerVerbsIntroduced() == null) {
-                    response.getImpactSummary().setPowerVerbsIntroduced(List.of());
-                }
-                if (response.getImpactSummary().getEstimatedAtsDensityImprovement() == null ||
-                        response.getImpactSummary().getEstimatedAtsDensityImprovement().isBlank()) {
-                    response.getImpactSummary().setEstimatedAtsDensityImprovement("High");
-                }
-            }
-
-            return response;
-
-        } catch (Exception e) {
-            log.error("Failed to parse Rewriter AI response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
-            // Our own "no bullets" message tells the person what to change, so it goes through; a parser's doesn't
-            if (e instanceof IllegalStateException) throw new RuntimeException("Failed to parse AI response: " + e.getMessage(), e);
-            throw new RuntimeException("Failed to parse Rewriter AI response", e);
+            response = BulletRewriteResponse.builder()
+                    .overallBulletGrade(overallGrade)
+                    .criticalSummary((String) parsed.getOrDefault("criticalSummary", null))
+                    .topPriorityActions(toStringList(parsed.getOrDefault("topPriorityActions", parsed.get("actions"))))
+                    .triageResults(bullets)
+                    .verbUpgradeBank(verbBank)
+                    .impactSummary(parsedImpact)
+                    .build();
         }
+
+        // Post-processing: Guarantee non-null fields, clean grades, and synthesize xyzFormula
+        if (response.getTriageResults() == null) {
+            response.setTriageResults(new java.util.ArrayList<>());
+        } else {
+            for (BulletRewriteResponse.BulletAnalysis b : response.getTriageResults()) {
+                if (b.getGrade() != null) {
+                    String g = b.getGrade().toUpperCase().trim();
+                    if (g.length() > 1) g = g.substring(0, 1);
+                    if (!List.of("S", "A", "B", "C", "D").contains(g)) g = "C";
+                    b.setGrade(g);
+                } else {
+                    b.setGrade("C");
+                }
+                if (b.getXyzFormula() == null && (b.getAchievementX() != null || b.getMetricY() != null || b.getMethodZ() != null)) {
+                    b.setXyzFormula(String.format("Accomplished [%s], as measured by [%s], by doing [%s]",
+                            b.getAchievementX() != null ? b.getAchievementX() : "...",
+                            b.getMetricY() != null ? b.getMetricY() : "...",
+                            b.getMethodZ() != null ? b.getMethodZ() : "..."));
+                }
+            }
+        }
+
+        if (response.getOverallBulletGrade() == null || response.getOverallBulletGrade().isBlank()) {
+            if (response.getTriageResults() != null && !response.getTriageResults().isEmpty()) {
+                if (response.getTriageResults().size() == 1) {
+                    response.setOverallBulletGrade(response.getTriageResults().get(0).getGrade());
+                } else {
+                    double sum = 0.0;
+                    for (BulletRewriteResponse.BulletAnalysis b : response.getTriageResults()) {
+                        sum += switch (b.getGrade() != null ? b.getGrade() : "C") {
+                            case "S" -> 4.0;
+                            case "A" -> 3.0;
+                            case "B" -> 2.0;
+                            case "C" -> 1.0;
+                            case "D" -> 0.0;
+                            default -> 1.0;
+                        };
+                    }
+                    double mean = sum / response.getTriageResults().size();
+                    int rounded = (int) Math.round(mean);
+                    String calculatedGrade = switch (rounded) {
+                        case 4 -> "S";
+                        case 3 -> "A";
+                        case 2 -> "B";
+                        case 1 -> "C";
+                        default -> "D";
+                    };
+                    response.setOverallBulletGrade(calculatedGrade);
+                }
+            } else {
+                response.setOverallBulletGrade("B");
+            }
+        } else {
+            String g = response.getOverallBulletGrade().toUpperCase().trim();
+            if (g.length() > 1) g = g.substring(0, 1);
+            if (!List.of("S", "A", "B", "C", "D").contains(g)) g = "B";
+            response.setOverallBulletGrade(g);
+        }
+
+        if (response.getTriageResults() == null || response.getTriageResults().isEmpty()) {
+            throw new IllegalStateException("AI response contained no bullet triage results");
+        }
+
+        if (response.getCriticalSummary() == null || response.getCriticalSummary().isBlank()) {
+            response.setCriticalSummary(String.format("Audited %d resume bullet points using the Google X-Y-Z formula for measurable impact.",
+                    response.getTriageResults().size()));
+        }
+
+        if (response.getTopPriorityActions() == null || response.getTopPriorityActions().isEmpty()) {
+            response.setTopPriorityActions(List.of(
+                    "Replace passive duty statements with quantifiable impact metrics",
+                    "Adopt Google's Accomplished [X], as measured by [Y], by doing [Z] structure",
+                    "Lead every achievement with a decisive action verb"
+            ));
+        }
+
+        if (response.getVerbUpgradeBank() == null) {
+            response.setVerbUpgradeBank(List.of());
+        }
+
+        if (response.getImpactSummary() == null) {
+            int totalBullets = response.getTriageResults().size();
+            response.setImpactSummary(BulletRewriteResponse.ImpactSummary.builder()
+                    .bulletsTotal(totalBullets)
+                    .bulletsUpgraded(totalBullets)
+                    .metricsAdded(totalBullets)
+                    .powerVerbsIntroduced(List.of())
+                    .estimatedAtsDensityImprovement("High")
+                    .build());
+        } else {
+            if (response.getImpactSummary().getPowerVerbsIntroduced() == null) {
+                response.getImpactSummary().setPowerVerbsIntroduced(List.of());
+            }
+            if (response.getImpactSummary().getEstimatedAtsDensityImprovement() == null ||
+                    response.getImpactSummary().getEstimatedAtsDensityImprovement().isBlank()) {
+                response.getImpactSummary().setEstimatedAtsDensityImprovement("High");
+            }
+        }
+
+        return response;
     }
 
     /**
@@ -602,21 +591,23 @@ public class AnalysisService {
         T read(String aiResponse) throws JsonProcessingException;
     }
 
-    /**
-     * Asks in JSON mode, and once more if the answer can't be read. Without JSON mode, Nemotron sometimes
-     * swaps closing brackets in long answers, or finishes one and never ends the response.
-     */
+    /** Asks the AI, and once more if the answer can't be read. Errors from the AI service itself go straight through. */
     private <T> T askForJson(String prompt, String userMessage, String name, AnswerReader<T> reader) {
-        try {
-            return reader.read(aiService.chatJson(prompt, userMessage));
-        } catch (JsonProcessingException | IllegalArgumentException | ClassCastException e) {
-            log.warn("{} AI response could not be read, asking again", name);
-        }
-        try {
-            return reader.read(aiService.chatJson(prompt, userMessage));
-        } catch (JsonProcessingException | IllegalArgumentException | ClassCastException e) {
-            log.error("Failed to parse {} AI response twice", name, e);
-            throw new RuntimeException("Failed to parse " + name + " AI response", e);
+        for (int attempt = 1; ; attempt++) {
+            String aiResponse = aiService.chat(prompt, userMessage);
+            try {
+                return reader.read(aiResponse);
+            } catch (IllegalStateException e) {
+                // Our own "no bullets" message tells the person what to change, so it goes through; a parser's doesn't
+                throw new RuntimeException("Failed to parse AI response: " + e.getMessage(), e);
+            } catch (Exception e) {
+                if (attempt == 1) {
+                    log.warn("{} AI response could not be read, asking again", name);
+                    continue;
+                }
+                log.error("Failed to parse {} AI response twice ({} chars)", name, aiResponse == null ? 0 : aiResponse.length(), e);
+                throw new RuntimeException("Failed to parse " + name + " AI response", e);
+            }
         }
     }
 

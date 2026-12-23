@@ -76,6 +76,9 @@ public class AiService {
         if (reasoningEffort != null && !reasoningEffort.isBlank()) {
             requestBody.put("reasoning_effort", reasoningEffort.trim());
         }
+        // Every prompt asks for JSON. Without this, Nemotron sometimes swaps closing brackets in long answers,
+        // or finishes one and never ends the response.
+        requestBody.put("response_format", Map.of("type", "json_object"));
         requestBody.put("messages", List.of(
                 Map.of("role", "system", "content", withCurrentContext(systemPrompt, today)),
                 Map.of("role", "user", "content", userMessage)
@@ -88,22 +91,13 @@ public class AiService {
      * Throws RuntimeException on any failure — no mock fallback.
      */
     public String chat(String systemPrompt, String userMessage) {
-        return send(buildRequestBody(systemPrompt, userMessage, LocalDate.now(ZONE)));
-    }
-
-    /** Same as chat, but the AI service only lets the model write valid JSON. */
-    public String chatJson(String systemPrompt, String userMessage) {
-        Map<String, Object> requestBody = buildRequestBody(systemPrompt, userMessage, LocalDate.now(ZONE));
-        requestBody.put("response_format", Map.of("type", "json_object"));
-        return send(requestBody);
-    }
-
-    private String send(Map<String, Object> requestBody) {
         if (apiKey == null || apiKey.isBlank() || apiKey.contains("dummy")) {
             throw new RuntimeException("AI API key is not configured. Please set AI_API_KEY in your environment.");
         }
 
         log.info("Calling AI model: {} via {}", model, provider);
+
+        Map<String, Object> requestBody = buildRequestBody(systemPrompt, userMessage, LocalDate.now(ZONE));
 
         try {
             String responseJson = webClient.post()

@@ -1,5 +1,6 @@
 package com.hireiq.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.json.JsonReadFeature;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -59,26 +60,16 @@ public class OutreachService {
                 request.getResumeText()
         );
 
+        try {
+            return readOutreach(aiService.chat(SYSTEM_PROMPT, userMessage));
+        } catch (JsonProcessingException e) {
+            log.warn("Outreach AI response could not be read, asking again");
+        }
+
         String aiResponse = aiService.chat(SYSTEM_PROMPT, userMessage);
 
         try {
-            String jsonContent = extractJson(aiResponse);
-
-            ObjectMapper mapper = JsonMapper.builder()
-                    .enable(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS)
-                    .enable(JsonReadFeature.ALLOW_BACKSLASH_ESCAPING_ANY_CHARACTER)
-                    .enable(JsonReadFeature.ALLOW_SINGLE_QUOTES)
-                    .build();
-
-            Map<String, String> parsed = mapper.readValue(jsonContent, new TypeReference<>() {});
-
-            return OutreachResponse.builder()
-                    .linkedinDm(parsed.getOrDefault("linkedinDm", ""))
-                    .coldEmailSubject(parsed.getOrDefault("coldEmailSubject", ""))
-                    .coldEmailBody(parsed.getOrDefault("coldEmailBody", ""))
-                    .coverLetterBlurb(parsed.getOrDefault("coverLetterBlurb", ""))
-                    .build();
-
+            return readOutreach(aiResponse);
         } catch (Exception e) {
             log.error("Failed to parse AI outreach response ({} chars)", aiResponse == null ? 0 : aiResponse.length(), e);
 
@@ -99,6 +90,25 @@ public class OutreachService {
                     .coverLetterBlurb(blurb)
                     .build();
         }
+    }
+
+    private OutreachResponse readOutreach(String aiResponse) throws JsonProcessingException {
+        String jsonContent = extractJson(aiResponse);
+
+        ObjectMapper mapper = JsonMapper.builder()
+                .enable(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS)
+                .enable(JsonReadFeature.ALLOW_BACKSLASH_ESCAPING_ANY_CHARACTER)
+                .enable(JsonReadFeature.ALLOW_SINGLE_QUOTES)
+                .build();
+
+        Map<String, String> parsed = mapper.readValue(jsonContent, new TypeReference<>() {});
+
+        return OutreachResponse.builder()
+                .linkedinDm(parsed.getOrDefault("linkedinDm", ""))
+                .coldEmailSubject(parsed.getOrDefault("coldEmailSubject", ""))
+                .coldEmailBody(parsed.getOrDefault("coldEmailBody", ""))
+                .coverLetterBlurb(parsed.getOrDefault("coverLetterBlurb", ""))
+                .build();
     }
 
     private String extractJson(String text) {
